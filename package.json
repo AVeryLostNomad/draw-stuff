@@ -1,12 +1,12 @@
 {
-  "name": "@tldraw/monorepo",
+  "name": "@draw-stuff/monorepo",
   "private": true,
   "version": "1.6.2",
-  "description": "A tiny little drawing app.",
-  "author": "@steveruizok",
+  "description": "Fork and reupload of the v1 tldraw version before it was heavily restricted",
+  "author": "@averylostnomad",
   "repository": {
     "type": "git",
-    "url": "https://github.com/tldraw/tldraw.git"
+    "url": "https://github.com/averylostnomad/draw-stuff.git"
   },
   "license": "MIT",
   "workspaces": [

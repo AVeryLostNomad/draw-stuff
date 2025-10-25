@@ -1,6 +1,7 @@
 MIT License
 
 Copyright (c) 2022 tldraw GB Ltd
+Updated in 2025 by @averylostnomad. MIT License still applies to all files old and new.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

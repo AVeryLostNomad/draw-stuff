@@ -1,56 +1,11 @@
+React doesn't have an infinite canvas SDK that's particularly usable.
+Notable exception at time of writing in October 2025 is [tldraw.com](https://tldraw.com), which is really slick and usable!
 
-<div style="text-align: center; transform: scale(.5);">
-  <img src="https://github.com/tldraw/tldraw-v1/raw/main/assets/card-repo.png"/>
-</div>
+They know this, so they charge $6,000 a year for it if you intend to use it in any kind of serious capacity. (They say it's only for commercial use, but have clarified even _unreleased internal tools_ count.)
 
----
+I understand people have to make their money and they _did_ do a lot of the work, but it always sits wrong with me when code started as MIT, takes in issues and pull rqeusts, and then one day heavily restricts usage. This one's even worse. They'll _still_ take your pull requests and pump it right into their paid product offering.
 
-> **Note**<br>
-The code in this repository is for the **original version** of tldraw, which is hosted at [old.tldraw.com](https://old.tldraw.com). The code for the **new version** (hosted at [tldraw.com](https://tldraw.com)) can be found in the main [tldraw repo](https://github.com/tldraw/tldraw).
+Their original version is still MIT and still available presently [github tldraw/tldraw-v1](https://github.com/tldraw/tldraw-v1). It's even still online on their site [old.tldraw.com](https://old.tldraw.com).
 
-**🙋‍♂️ As of 2024, this version is no longer actively maintained.**
-
----
-
-## Contents
-
-This repository is a monorepo containing two packages:
-
-- [**packages/tldraw**](https://github.com/tldraw/tldraw-v1/tree/main/packages/tldraw) contains the source for the [@tldraw/tldraw](https://www.npmjs.com/package/@tldraw/tldraw) package. This is an editor as a React component named `<Tldraw>`. You can use this package to embed the tldraw editor in any React application.
-- [**packages/core**](https://github.com/tldraw/tldraw-v1/tree/main/packages/core) contains the source for the [@tldraw/core](https://www.npmjs.com/package/@tldraw/core) package. This is a renderer for React components in a canvas-style UI. It is used by `@tldraw/tldraw` as well as several other projects.
-
-...and one app:
-
-- [**apps/www**](https://github.com/tldraw/tldraw-v1/tree/main/apps/www) contains the source for the [tldraw.com](https://tldraw.com) website.
-
-...and three examples:
-
-- [**examples/core-example**](https://github.com/tldraw/tldraw-v1/tree/main/examples/core-example) is a simple example for `@tldraw/core`.
-- [**examples/core-example-advanced**](https://github.com/tldraw/tldraw-v1/tree/main/examples/core-example-advanced) is a second example for `@tldraw/core`.
-- [**examples/tldraw-example**](https://github.com/tldraw/tldraw-v1/tree/main/examples/tldraw-example) is an example for `@tldraw/tldraw`.
-
-## Discussion
-
-Want to connect? Visit the [Discord channel](https://discord.gg/SBBEVCA4PG).
-
-## Contribution
-
-Interested in contributing? See the [contributing guide](/CONTRIBUTING.md).
-
-## Support
-
-Need help? Please [open an issue](https://github.com/tldraw/tldraw-v1/issues/new) for support.
-
-## License
-
-This project is licensed under MIT.
-
-If you're using the library in a commercial product, please consider [becoming a sponsor](https://github.com/sponsors/steveruizok?frequency=recurring&sponsor=steveruizok).
-
-## Trademarks
-
-The tldraw name and logo are trademarks of tldraw. Please see our [trademark guidelines](https://github.com/tldraw/tldraw/blob/main/TRADEMARKS.md) for info on acceptable usage.
-
-## Author
-
-- [@steveruizok](https://twitter.com/steveruizok)
+Unfortunately, they've overwritten their old package on npm (@tldraw/tldraw) with the new license restricted one, so you can't use this without building it from source.
+I'm rexporting it and attempting to modernize/make it more modular.
