@@ -486,7 +486,6 @@
         "color": "grey",
         "size": "s",
         "w": 8,
-        "text": "apps/www",
         "font": "draw",
         "align": "middle",
         "autoSize": true,
