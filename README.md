@@ -9,3 +9,17 @@ Their original version is still MIT and still available presently [github tldraw
 
 Unfortunately, they've overwritten their old package on npm (@tldraw/tldraw) with the new license restricted one, so you can't use this without building it from source.
 I'm rexporting it and attempting to modernize/make it more modular.
+
+For posterity, I'm mirroring their original examples and packages while adding the new ones for this revitalization, namely the "draw-stuff" package (what gets published to NPM)
+and the [example implementation](https://github.com/averylostnomad/draw-stuff/examples/draw-stuff)
+
+---
+
+## Changes to Base tldraw-v1
+
+### Interface comes with minimal UI
+
+The old TLDraw made a LOT of assumptions for you about what you wanted to do with their editor.
+Some good, some bad.
+
+For example, the original <TLDraw> component comes with static context menu options that are not changeable. Frankly, a baffling choice.
