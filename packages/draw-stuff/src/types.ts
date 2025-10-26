@@ -18,8 +18,7 @@ import type {
   TLSnapLine,
   TLUser,
   TLWheelEventHandler,
-} from '@tldraw/core'
-import { TDLanguage } from '~translations'
+} from '@tldraw/core';
 
 /* -------------------------------------------------- */
 /*                         App                        */
@@ -28,142 +27,141 @@ import { TDLanguage } from '~translations'
 // A base class for all classes that handle events from the Renderer,
 // including TDApp and all Tools.
 export class TDEventHandler {
-  onPinchStart?: TLPinchEventHandler
-  onPinchEnd?: TLPinchEventHandler
-  onPinch?: TLPinchEventHandler
-  onKeyDown?: TLKeyboardEventHandler
-  onKeyUp?: TLKeyboardEventHandler
-  onPointerMove?: TLPointerEventHandler
-  onPointerUp?: TLPointerEventHandler
-  onPan?: TLWheelEventHandler
-  onZoom?: TLWheelEventHandler
-  onPointerDown?: TLPointerEventHandler
-  onPointCanvas?: TLCanvasEventHandler
-  onDoubleClickCanvas?: TLCanvasEventHandler
-  onRightPointCanvas?: TLCanvasEventHandler
-  onDragCanvas?: TLCanvasEventHandler
-  onReleaseCanvas?: TLCanvasEventHandler
-  onPointShape?: TLPointerEventHandler
-  onDoubleClickShape?: TLPointerEventHandler
-  onRightPointShape?: TLPointerEventHandler
-  onDragShape?: TLPointerEventHandler
-  onHoverShape?: TLPointerEventHandler
-  onUnhoverShape?: TLPointerEventHandler
-  onReleaseShape?: TLPointerEventHandler
-  onPointBounds?: TLBoundsEventHandler
-  onDoubleClickBounds?: TLBoundsEventHandler
-  onRightPointBounds?: TLBoundsEventHandler
-  onDragBounds?: TLBoundsEventHandler
-  onHoverBounds?: TLBoundsEventHandler
-  onUnhoverBounds?: TLBoundsEventHandler
-  onReleaseBounds?: TLBoundsEventHandler
-  onPointBoundsHandle?: TLBoundsHandleEventHandler
-  onDoubleClickBoundsHandle?: TLBoundsHandleEventHandler
-  onRightPointBoundsHandle?: TLBoundsHandleEventHandler
-  onDragBoundsHandle?: TLBoundsHandleEventHandler
-  onHoverBoundsHandle?: TLBoundsHandleEventHandler
-  onUnhoverBoundsHandle?: TLBoundsHandleEventHandler
-  onReleaseBoundsHandle?: TLBoundsHandleEventHandler
-  onPointHandle?: TLPointerEventHandler
-  onDoubleClickHandle?: TLPointerEventHandler
-  onRightPointHandle?: TLPointerEventHandler
-  onDragHandle?: TLPointerEventHandler
-  onHoverHandle?: TLPointerEventHandler
-  onUnhoverHandle?: TLPointerEventHandler
-  onReleaseHandle?: TLPointerEventHandler
-  onShapeBlur?: TLShapeBlurHandler
-  onShapeClone?: TLShapeCloneHandler
+  onPinchStart?: TLPinchEventHandler;
+  onPinchEnd?: TLPinchEventHandler;
+  onPinch?: TLPinchEventHandler;
+  onKeyDown?: TLKeyboardEventHandler;
+  onKeyUp?: TLKeyboardEventHandler;
+  onPointerMove?: TLPointerEventHandler;
+  onPointerUp?: TLPointerEventHandler;
+  onPan?: TLWheelEventHandler;
+  onZoom?: TLWheelEventHandler;
+  onPointerDown?: TLPointerEventHandler;
+  onPointCanvas?: TLCanvasEventHandler;
+  onDoubleClickCanvas?: TLCanvasEventHandler;
+  onRightPointCanvas?: TLCanvasEventHandler;
+  onDragCanvas?: TLCanvasEventHandler;
+  onReleaseCanvas?: TLCanvasEventHandler;
+  onPointShape?: TLPointerEventHandler;
+  onDoubleClickShape?: TLPointerEventHandler;
+  onRightPointShape?: TLPointerEventHandler;
+  onDragShape?: TLPointerEventHandler;
+  onHoverShape?: TLPointerEventHandler;
+  onUnhoverShape?: TLPointerEventHandler;
+  onReleaseShape?: TLPointerEventHandler;
+  onPointBounds?: TLBoundsEventHandler;
+  onDoubleClickBounds?: TLBoundsEventHandler;
+  onRightPointBounds?: TLBoundsEventHandler;
+  onDragBounds?: TLBoundsEventHandler;
+  onHoverBounds?: TLBoundsEventHandler;
+  onUnhoverBounds?: TLBoundsEventHandler;
+  onReleaseBounds?: TLBoundsEventHandler;
+  onPointBoundsHandle?: TLBoundsHandleEventHandler;
+  onDoubleClickBoundsHandle?: TLBoundsHandleEventHandler;
+  onRightPointBoundsHandle?: TLBoundsHandleEventHandler;
+  onDragBoundsHandle?: TLBoundsHandleEventHandler;
+  onHoverBoundsHandle?: TLBoundsHandleEventHandler;
+  onUnhoverBoundsHandle?: TLBoundsHandleEventHandler;
+  onReleaseBoundsHandle?: TLBoundsHandleEventHandler;
+  onPointHandle?: TLPointerEventHandler;
+  onDoubleClickHandle?: TLPointerEventHandler;
+  onRightPointHandle?: TLPointerEventHandler;
+  onDragHandle?: TLPointerEventHandler;
+  onHoverHandle?: TLPointerEventHandler;
+  onUnhoverHandle?: TLPointerEventHandler;
+  onReleaseHandle?: TLPointerEventHandler;
+  onShapeBlur?: TLShapeBlurHandler;
+  onShapeClone?: TLShapeCloneHandler;
 }
 
-export type TDDockPosition = 'bottom' | 'left' | 'right' | 'top'
+export type TDDockPosition = 'bottom' | 'left' | 'right' | 'top';
 
 // The shape of the TldrawApp's React (zustand) store
 export interface TDSnapshot {
   settings: {
-    isCadSelectMode: boolean
-    isDarkMode: boolean
-    isDebugMode: boolean
-    isPenMode: boolean
-    isReadonlyMode: boolean
-    isZoomSnap: boolean
-    keepStyleMenuOpen: boolean
-    nudgeDistanceSmall: number
-    nudgeDistanceLarge: number
-    isFocusMode: boolean
-    isSnapping: boolean
-    showRotateHandles: boolean
-    showBindingHandles: boolean
-    showCloneHandles: boolean
-    showGrid: boolean
-    language: TDLanguage
-    dockPosition: TDDockPosition
-    exportBackground: TDExportBackground
-  }
+    isCadSelectMode: boolean;
+    isDarkMode: boolean;
+    isDebugMode: boolean;
+    isPenMode: boolean;
+    isReadonlyMode: boolean;
+    isZoomSnap: boolean;
+    keepStyleMenuOpen: boolean;
+    nudgeDistanceSmall: number;
+    nudgeDistanceLarge: number;
+    isFocusMode: boolean;
+    isSnapping: boolean;
+    showRotateHandles: boolean;
+    showBindingHandles: boolean;
+    showCloneHandles: boolean;
+    showGrid: boolean;
+    dockPosition: TDDockPosition;
+    exportBackground: TDExportBackground;
+  };
   appState: {
-    currentStyle: ShapeStyles
-    currentPageId: string
-    hoveredId?: string
-    activeTool: TDToolType
-    isToolLocked: boolean
-    isEmptyCanvas: boolean
-    isMenuOpen: boolean
-    status: string
-    snapLines: TLSnapLine[]
-    eraseLine: number[][]
-    isLoading: boolean
-    disableAssets: boolean
-    selectByContain?: boolean
-  }
-  document: TDDocument
+    currentStyle: ShapeStyles;
+    currentPageId: string;
+    hoveredId?: string;
+    activeTool: TDToolType;
+    isToolLocked: boolean;
+    isEmptyCanvas: boolean;
+    isMenuOpen: boolean;
+    status: string;
+    snapLines: TLSnapLine[];
+    eraseLine: number[][];
+    isLoading: boolean;
+    disableAssets: boolean;
+    selectByContain?: boolean;
+  };
+  document: TDDocument;
   room?: {
-    id: string
-    userId: string
-    users: Record<string, TDUser>
-  }
+    id: string;
+    userId: string;
+    users: Record<string, TDUser>;
+  };
 }
 
-export type TldrawPatch = Patch<TDSnapshot>
+export type TldrawPatch = Patch<TDSnapshot>;
 
-export type TldrawCommand = Command<TDSnapshot>
+export type TldrawCommand = Command<TDSnapshot>;
 
 // The shape of the files stored in JSON
 export interface TDFile {
-  name: string
-  fileHandle: FileSystemFileHandle | null
-  document: TDDocument
+  name: string;
+  fileHandle: FileSystemFileHandle | null;
+  document: TDDocument;
 }
 
 // The shape of the Tldraw document
 export interface TDDocument {
-  id: string
-  name: string
-  version: number
-  pages: Record<string, TDPage>
-  pageStates: Record<string, TLPageState>
-  assets: TDAssets
+  id: string;
+  name: string;
+  version: number;
+  pages: Record<string, TDPage>;
+  pageStates: Record<string, TLPageState>;
+  assets: TDAssets;
 }
 
 // The shape of a single page in the Tldraw document
-export type TDPage = TLPage<TDShape, TDBinding>
+export type TDPage = TLPage<TDShape, TDBinding>;
 
 // A partial of a TDPage, used for commands / patches
 export type PagePartial = {
-  shapes: Patch<TDPage['shapes']>
-  bindings: Patch<TDPage['bindings']>
-}
+  shapes: Patch<TDPage['shapes']>;
+  bindings: Patch<TDPage['bindings']>;
+};
 
 // The meta information passed to TDShapeUtil components
 export interface TDMeta {
-  isDarkMode: boolean
+  isDarkMode: boolean;
 }
 
 // The type of info given to shapes when transforming
 export interface TransformInfo<T extends TLShape> {
-  type: TLBoundsEdge | TLBoundsCorner
-  initialShape: T
-  scaleX: number
-  scaleY: number
-  transformOrigin: number[]
+  type: TLBoundsEdge | TLBoundsCorner;
+  initialShape: T;
+  scaleX: number;
+  scaleY: number;
+  transformOrigin: number[];
 }
 
 // The status of a TDUser
@@ -176,12 +174,12 @@ export enum TDUserStatus {
 
 // A TDUser, for multiplayer rooms
 export interface TDUser extends TLUser {
-  activeShapes: TDShape[]
-  status: TDUserStatus
-  session?: boolean
+  activeShapes: TDShape[];
+  status: TDUserStatus;
+  session?: boolean;
 }
 
-export type Theme = 'dark' | 'light'
+export type Theme = 'dark' | 'light';
 
 export enum SessionType {
   Transform = 'transform',
@@ -223,7 +221,7 @@ export type TDToolType =
   | TDShapeType.Triangle
   | TDShapeType.Line
   | TDShapeType.Arrow
-  | TDShapeType.Sticky
+  | TDShapeType.Sticky;
 
 export type Easing =
   | 'linear'
@@ -244,7 +242,7 @@ export type Easing =
   | 'easeInOutSine'
   | 'easeInExpo'
   | 'easeOutExpo'
-  | 'easeInOutExpo'
+  | 'easeInOutExpo';
 
 export enum MoveType {
   Backward = 'backward',
@@ -300,103 +298,103 @@ export enum Decoration {
 }
 
 export interface TDBaseShape extends TLShape {
-  style: ShapeStyles
-  type: TDShapeType
-  label?: string
-  handles?: Record<string, TDHandle>
+  style: ShapeStyles;
+  type: TDShapeType;
+  label?: string;
+  handles?: Record<string, TDHandle>;
 }
 
 export interface DrawShape extends TDBaseShape {
-  type: TDShapeType.Draw
-  points: number[][]
-  isComplete: boolean
+  type: TDShapeType.Draw;
+  points: number[][];
+  isComplete: boolean;
 }
 
 // The extended handle (used for arrows)
 export interface TDHandle extends TLHandle {
-  canBind?: boolean
-  bindingId?: string
+  canBind?: boolean;
+  bindingId?: string;
 }
 
 export interface RectangleShape extends TDBaseShape {
-  type: TDShapeType.Rectangle
-  size: number[]
-  label?: string
-  labelPoint?: number[]
+  type: TDShapeType.Rectangle;
+  size: number[];
+  label?: string;
+  labelPoint?: number[];
 }
 
 export interface EllipseShape extends TDBaseShape {
-  type: TDShapeType.Ellipse
-  radius: number[]
-  label?: string
-  labelPoint?: number[]
+  type: TDShapeType.Ellipse;
+  radius: number[];
+  label?: string;
+  labelPoint?: number[];
 }
 
 export interface TriangleShape extends TDBaseShape {
-  type: TDShapeType.Triangle
-  size: number[]
-  label?: string
-  labelPoint?: number[]
+  type: TDShapeType.Triangle;
+  size: number[];
+  label?: string;
+  labelPoint?: number[];
 }
 
 // The shape created with the arrow tool
 export interface ArrowShape extends TDBaseShape {
-  type: TDShapeType.Arrow
-  bend: number
+  type: TDShapeType.Arrow;
+  bend: number;
   handles: {
-    start: TDHandle
-    bend: TDHandle
-    end: TDHandle
-  }
+    start: TDHandle;
+    bend: TDHandle;
+    end: TDHandle;
+  };
   decorations?: {
-    start?: Decoration
-    end?: Decoration
-    middle?: Decoration
-  }
-  label?: string
-  labelPoint?: number[]
+    start?: Decoration;
+    end?: Decoration;
+    middle?: Decoration;
+  };
+  label?: string;
+  labelPoint?: number[];
 }
 
 export interface ArrowBinding extends TLBinding {
-  handleId: keyof ArrowShape['handles']
-  distance: number
-  point: number[]
+  handleId: keyof ArrowShape['handles'];
+  distance: number;
+  point: number[];
 }
 
-export type TDBinding = ArrowBinding
+export type TDBinding = ArrowBinding;
 
 export interface ImageShape extends TDBaseShape {
-  type: TDShapeType.Image
-  size: number[]
-  assetId: string
+  type: TDShapeType.Image;
+  size: number[];
+  assetId: string;
 }
 
 export interface VideoShape extends TDBaseShape {
-  type: TDShapeType.Video
-  size: number[]
-  assetId: string
-  isPlaying: boolean
-  currentTime: number
+  type: TDShapeType.Video;
+  size: number[];
+  assetId: string;
+  isPlaying: boolean;
+  currentTime: number;
 }
 
 // The shape created by the text tool
 export interface TextShape extends TDBaseShape {
-  type: TDShapeType.Text
-  text: string
+  type: TDShapeType.Text;
+  text: string;
 }
 
 // The shape created by the sticky tool
 export interface StickyShape extends TDBaseShape {
-  type: TDShapeType.Sticky
-  size: number[]
-  text: string
+  type: TDShapeType.Sticky;
+  size: number[];
+  text: string;
 }
 
 // The shape created when multiple shapes are grouped
 export interface GroupShape extends TDBaseShape {
-  type: TDShapeType.Group
-  size: number[]
-  children: string[]
+  type: TDShapeType.Group;
+  size: number[];
+  children: string[];
 }
 
 // A union of all shapes
@@ -410,7 +408,7 @@ export type TDShape =
   | GroupShape
   | StickyShape
   | ImageShape
-  | VideoShape
+  | VideoShape;
 
 /* ------------------ Shape Styles ------------------ */
 
@@ -464,14 +462,14 @@ export enum FontStyle {
 }
 
 export type ShapeStyles = {
-  color: ColorStyle
-  size: SizeStyle
-  dash: DashStyle
-  font?: FontStyle
-  textAlign?: AlignStyle
-  isFilled?: boolean
-  scale?: number
-}
+  color: ColorStyle;
+  size: SizeStyle;
+  dash: DashStyle;
+  font?: FontStyle;
+  textAlign?: AlignStyle;
+  isFilled?: boolean;
+  scale?: number;
+};
 
 export enum TDAssetType {
   Image = 'image',
@@ -479,22 +477,22 @@ export enum TDAssetType {
 }
 
 export interface TDImageAsset extends TLAsset {
-  type: TDAssetType.Image
-  fileName: string
-  src: string
-  size: number[]
+  type: TDAssetType.Image;
+  fileName: string;
+  src: string;
+  size: number[];
 }
 
 export interface TDVideoAsset extends TLAsset {
-  type: TDAssetType.Video
-  fileName: string
-  src: string
-  size: number[]
+  type: TDAssetType.Video;
+  fileName: string;
+  src: string;
+  size: number[];
 }
 
-export type TDAsset = TDImageAsset | TDVideoAsset
+export type TDAsset = TDImageAsset | TDVideoAsset;
 
-export type TDAssets = Record<string, TDAsset>
+export type TDAssets = Record<string, TDAsset>;
 
 /* -------------------------------------------------- */
 /*                    Export                          */
@@ -509,9 +507,9 @@ export enum TDExportType {
 }
 
 export interface TDExport {
-  name: string
-  type: string
-  blob: Blob
+  name: string;
+  type: string;
+  blob: Blob;
 }
 
 export enum TDExportBackground {
@@ -525,52 +523,52 @@ export enum TDExportBackground {
 /*                    Type Helpers                    */
 /* -------------------------------------------------- */
 
-export type ParametersExceptFirst<F> = F extends (arg0: any, ...rest: infer R) => any ? R : never
+export type ParametersExceptFirst<F> = F extends (arg0: any, ...rest: infer R) => any ? R : never;
 
-export type ExceptFirst<T extends unknown[]> = T extends [any, ...infer U] ? U : never
+export type ExceptFirst<T extends unknown[]> = T extends [any, ...infer U] ? U : never;
 
-export type ExceptFirstTwo<T extends unknown[]> = T extends [any, any, ...infer U] ? U : never
+export type ExceptFirstTwo<T extends unknown[]> = T extends [any, any, ...infer U] ? U : never;
 
 export type PropsOfType<U> = {
   [K in keyof TDShape]: TDShape[K] extends any ? (TDShape[K] extends U ? K : never) : never
-}[keyof TDShape]
+}[keyof TDShape];
 
-export type Difference<A, B, C = A> = A extends B ? never : C
+export type Difference<A, B, C = A> = A extends B ? never : C;
 
-export type Intersection<A, B, C = A> = A extends B ? C : never
+export type Intersection<A, B, C = A> = A extends B ? C : never;
 
 export type FilteredKeys<T, U> = {
   [P in keyof T]: T[P] extends U ? P : never
-}[keyof T]
+}[keyof T];
 
 export type RequiredKeys<T> = {
   [K in keyof T]-?: Difference<Record<string, unknown>, Pick<T, K>, K>
-}[keyof T]
+}[keyof T];
 
 export type MembersWithRequiredKey<T, U> = {
   [P in keyof T]: Intersection<U, RequiredKeys<T[P]>, T[P]>
-}[keyof T]
+}[keyof T];
 
-export type MappedByType<U extends string, T extends { type: U }> = {
+export type MappedByType<U extends string, T extends { type: U; }> = {
   [P in T['type']]: T extends any ? (P extends T['type'] ? T : never) : never
-}
+};
 
-export type ShapesWithProp<U> = MembersWithRequiredKey<MappedByType<TDShapeType, TDShape>, U>
+export type ShapesWithProp<U> = MembersWithRequiredKey<MappedByType<TDShapeType, TDShape>, U>;
 
-export type Patch<T> = Partial<{ [P in keyof T]: Patch<T[P]> }>
+export type Patch<T> = Partial<{ [P in keyof T]: Patch<T[P]> }>;
 
-export interface Command<T extends { [key: string]: any }> {
-  id?: string
-  before: Patch<T>
-  after: Patch<T>
+export interface Command<T extends { [key: string]: any; }> {
+  id?: string;
+  before: Patch<T>;
+  after: Patch<T>;
 }
 
 export interface FileWithHandle extends File {
-  handle?: FileSystemFileHandle
+  handle?: FileSystemFileHandle;
 }
 
 export interface FileWithDirectoryHandle extends File {
-  directoryHandle?: FileSystemDirectoryHandle
+  directoryHandle?: FileSystemDirectoryHandle;
 }
 
 // The following typings implement the relevant parts of the File System Access
@@ -578,15 +576,15 @@ export interface FileWithDirectoryHandle extends File {
 // and is implemented as part of microsoft/TSJS-lib-generator.
 
 export interface FileSystemHandlePermissionDescriptor {
-  mode?: 'read' | 'readwrite'
+  mode?: 'read' | 'readwrite';
 }
 
 export interface FileSystemHandle {
-  readonly kind: 'file' | 'directory'
-  readonly name: string
+  readonly kind: 'file' | 'directory';
+  readonly name: string;
 
-  isSameEntry: (other: FileSystemHandle) => Promise<boolean>
+  isSameEntry: (other: FileSystemHandle) => Promise<boolean>;
 
-  queryPermission: (descriptor?: FileSystemHandlePermissionDescriptor) => Promise<PermissionState>
-  requestPermission: (descriptor?: FileSystemHandlePermissionDescriptor) => Promise<PermissionState>
+  queryPermission: (descriptor?: FileSystemHandlePermissionDescriptor) => Promise<PermissionState>;
+  requestPermission: (descriptor?: FileSystemHandlePermissionDescriptor) => Promise<PermissionState>;
 }
