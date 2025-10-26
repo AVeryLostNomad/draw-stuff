@@ -12,7 +12,6 @@ import {
   StretchVerticallyIcon,
 } from '@radix-ui/react-icons'
 import * as React from 'react'
-import { FormattedMessage, useIntl } from 'react-intl'
 import { Divider } from '~components/Primitives/Divider'
 import { MenuContent } from '~components/Primitives/MenuContent'
 import { RowButton, RowButtonProps } from '~components/Primitives/RowButton'
@@ -66,7 +65,6 @@ export const _ContextMenu = ({ onBlur, children }: ContextMenuProps) => {
 
 const InnerMenu = React.memo(function InnerMenu() {
   const app = useTldrawApp()
-  const intl = useIntl()
   const numberOfSelectedIds = app.useStore(numberOfSelectedIdsSelector)
   const isDebugMode = app.useStore(isDebugModeSelector)
   const hasGroupSelected = app.useStore(hasGroupSelectedSelector)
@@ -195,7 +193,7 @@ const InnerMenu = React.memo(function InnerMenu() {
             </CMRowButton>
           )}
           <Divider />
-          <ContextMenuSubMenu label={intl.formatMessage({ id: 'move' })} id="TD-ContextMenu-Move">
+          <ContextMenuSubMenu label={"Move"} id="TD-ContextMenu-Move">
             <CMRowButton onClick={handleMoveToFront} kbd="⇧]" id="TD-ContextMenu-Move-To_Front">
               <FormattedMessage id="to.front" />
             </CMRowButton>
@@ -225,7 +223,7 @@ const InnerMenu = React.memo(function InnerMenu() {
           </CMRowButton>
           <Divider />
           <ContextMenuSubMenu
-            label={`${intl.formatMessage({ id: 'copy.as' })}...`}
+            label={"Copy As"}
             size="small"
             id="TD-ContextMenu-Copy-As"
           >
@@ -242,7 +240,7 @@ const InnerMenu = React.memo(function InnerMenu() {
             )}
           </ContextMenuSubMenu>
           <ContextMenuSubMenu
-            label={`${intl.formatMessage({ id: 'export.as' })}...`}
+            label={"Export As"}
             size="small"
             id="TD-ContextMenu-Export"
           >
@@ -281,7 +279,7 @@ const InnerMenu = React.memo(function InnerMenu() {
             <FormattedMessage id="redo" />
           </CMRowButton>
           <ContextMenuSubMenu
-            label={`${intl.formatMessage({ id: 'export.as' })}...`}
+            label={"Export As"}
             size="small"
             id="TD-ContextMenu-Export"
           >

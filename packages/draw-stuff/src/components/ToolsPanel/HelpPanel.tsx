@@ -14,7 +14,6 @@ import { MenuContent } from '~components/Primitives/MenuContent'
 import { RowButton } from '~components/Primitives/RowButton'
 import { SmallIcon } from '~components/Primitives/SmallIcon'
 import { DiscordIcon } from '~components/Primitives/icons'
-import { LanguageMenu } from '~components/TopPanel/LanguageMenu/LanguageMenu'
 import { breakpoints } from '~components/breakpoints'
 import { useTldrawApp } from '~hooks'
 import { styled } from '~styles'
@@ -42,26 +41,12 @@ export function HelpPanel() {
       </PopoverAnchor>
       <Popover.Content dir="ltr" align="end" side="top" alignOffset={10} sideOffset={8} asChild>
         <StyledContent style={{ visibility: isKeyboardShortcutsOpen ? 'hidden' : 'visible' }}>
-          <LanguageMenuDropdown />
           <KeyboardShortcutDialog onOpenChange={setIsKeyboardShortcutsOpen} />
           <Divider />
           <Links />
         </StyledContent>
       </Popover.Content>
     </Popover.Root>
-  )
-}
-
-const LanguageMenuDropdown = () => {
-  return (
-    <DropdownMenu.Root dir="ltr">
-      <DropdownMenu.Trigger asChild>
-        <RowButton variant="wide" hasArrow>
-          <FormattedMessage id="language" />
-        </RowButton>
-      </DropdownMenu.Trigger>
-      <LanguageMenu />
-    </DropdownMenu.Root>
   )
 }
 
