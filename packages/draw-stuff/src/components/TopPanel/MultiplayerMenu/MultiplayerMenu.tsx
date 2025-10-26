@@ -2,7 +2,6 @@ import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { CheckIcon, ClipboardIcon } from '@radix-ui/react-icons'
 import { Utils } from '@tldraw/core'
 import * as React from 'react'
-import { FormattedMessage } from 'react-intl'
 import { Divider } from '~components/Primitives/Divider'
 import { DMContent, DMItem, DMTriggerIcon } from '~components/Primitives/DropdownMenu'
 import { SmallIcon } from '~components/Primitives/SmallIcon'
@@ -114,7 +113,7 @@ export const MultiplayerMenu = function MultiplayerMenu() {
       </DMTriggerIcon>
       <DMContent variant="menu" id="TD-MultiplayerMenu" side="bottom" align="start" sideOffset={4}>
         <DMItem id="TD-Multiplayer-CopyInviteLink" onClick={handleCopySelect} disabled={!room}>
-          <FormattedMessage id="copy.invite.link" />
+          Copy Invite Link
           <SmallIcon>{copied ? <CheckIcon /> : <ClipboardIcon />}</SmallIcon>
         </DMItem>
         <DMItem
@@ -122,7 +121,7 @@ export const MultiplayerMenu = function MultiplayerMenu() {
           onClick={handleCopyReadOnlySelect}
           disabled={!room}
         >
-          <FormattedMessage id="copy.readonly.link" />
+          Copy Read Only Link
           <SmallIcon>{copied ? <CheckIcon /> : <ClipboardIcon />}</SmallIcon>
         </DMItem>
         <Divider />
@@ -131,14 +130,14 @@ export const MultiplayerMenu = function MultiplayerMenu() {
           onClick={handleCreateMultiplayerProject}
         >
           <a href={`${window.location.origin}/r`}>
-            <FormattedMessage id="create.multiplayer.project" />
+            Create Multiplayer Project
           </a>
         </DMItem>
         <DMItem
           id="TD-Multiplayer-CopyToMultiplayerProject"
           onClick={handleCopyToMultiplayerProject}
         >
-          <FormattedMessage id="copy.multiplayer.project" />
+          Copy Multiplayer Project
         </DMItem>
       </DMContent>
     </DropdownMenu.Root>

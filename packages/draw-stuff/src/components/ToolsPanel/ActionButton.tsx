@@ -25,7 +25,6 @@ import {
   StretchVerticallyIcon,
 } from '@radix-ui/react-icons'
 import * as React from 'react'
-import { useIntl } from 'react-intl'
 import { Divider } from '~components/Primitives/Divider'
 import { DMContent } from '~components/Primitives/DropdownMenu'
 import { ToolButton } from '~components/Primitives/ToolButton'
@@ -77,7 +76,6 @@ const hasMultipleSelectionSelector = (s: TDSnapshot) => {
 
 export function ActionButton() {
   const app = useTldrawApp()
-  const intl = useIntl()
 
   const isAllLocked = app.useStore(isAllLockedSelector)
 
@@ -189,25 +187,25 @@ export function ActionButton() {
   return (
     <DropdownMenu.Root dir="ltr" onOpenChange={handleMenuOpenChange}>
       <DropdownMenu.Trigger dir="ltr" asChild id="TD-Tools-Dots">
-        <ToolButton aria-label={intl.formatMessage({ id: 'shape.options' })} variant="circle">
+        <ToolButton aria-label="Shape Options" variant="circle">
           <DotsHorizontalIcon />
         </ToolButton>
       </DropdownMenu.Trigger>
       <DMContent sideOffset={16} side={contentSide}>
         <>
           <ButtonsRow>
-            <Tooltip label={intl.formatMessage({ id: 'duplicate' })} kbd={`#D`} id="TD-Tools-Copy">
+            <Tooltip label="Duplicate" kbd={`#D`} id="TD-Tools-Copy">
               <ToolButton
-                aria-label={intl.formatMessage({ id: 'duplicate' })}
+                aria-label="Duplicate"
                 disabled={!hasSelection}
                 onClick={handleDuplicate}
               >
                 <CopyIcon />
               </ToolButton>
             </Tooltip>
-            <Tooltip label={intl.formatMessage({ id: 'rotate' })} id="TD-Tools-Rotate">
+            <Tooltip label="Rotate" id="TD-Tools-Rotate">
               <ToolButton
-                aria-label={intl.formatMessage({ id: 'rotate' })}
+                aria-label="Rotate"
                 disabled={!hasSelection}
                 onClick={handleRotate}
               >
@@ -215,12 +213,12 @@ export function ActionButton() {
               </ToolButton>
             </Tooltip>
             <Tooltip
-              label={intl.formatMessage({ id: isAllLocked ? 'unlock' : 'lock' })}
+              label={isAllLocked ? 'Unlock' : 'Lock'}
               kbd={`#L`}
               id="TD-Tools-Lock"
             >
               <ToolButton
-                aria-label={intl.formatMessage({ id: isAllLocked ? 'unlock' : 'lock' })}
+                aria-label={isAllLocked ? 'Unlock' : 'Lock'}
                 disabled={!hasSelection}
                 onClick={handleToggleLocked}
               >
@@ -228,24 +226,20 @@ export function ActionButton() {
               </ToolButton>
             </Tooltip>
             <Tooltip
-              label={intl.formatMessage({
-                id: isAllAspectLocked ? 'unlock.aspect.ratio' : 'lock.aspect.ratio',
-              })}
+              label={isAllAspectLocked ? 'Unlock Aspect Ratio' : 'Lock Aspect Ratio'}
               id="TD-Tools-AspectRatio"
             >
               <ToolButton
-                aria-label={intl.formatMessage({
-                  id: isAllAspectLocked ? 'unlock.aspect.ratio' : 'lock.aspect.ratio',
-                })}
+                aria-label={isAllAspectLocked ? 'Unlock Aspect Ratio' : 'Lock Aspect Ratio'}
                 disabled={!hasSelection}
                 onClick={handleToggleAspectRatio}
               >
                 {isAllAspectLocked ? <AspectRatioIcon /> : <BoxIcon />}
               </ToolButton>
             </Tooltip>
-            <Tooltip label={intl.formatMessage({ id: 'group' })} kbd={`#G`} id="TD-Tools-Group">
+            <Tooltip label="Group" kbd={`#G`} id="TD-Tools-Group">
               <ToolButton
-                aria-label={intl.formatMessage({ id: 'group' })}
+                aria-label="Group"
                 disabled={!hasSelection || (!isAllGrouped && !hasMultipleSelection)}
                 onClick={handleGroup}
               >
@@ -255,12 +249,12 @@ export function ActionButton() {
           </ButtonsRow>
           <ButtonsRow>
             <Tooltip
-              label={intl.formatMessage({ id: 'move.to.back' })}
+              label="Move to Back"
               kbd={`#⇧[`}
               id="TD-Tools-PinBottom"
             >
               <ToolButton
-                aria-label={intl.formatMessage({ id: 'move.to.back' })}
+                aria-label="Move to Back"
                 disabled={!hasSelection}
                 onClick={handleMoveToBack}
               >
@@ -268,12 +262,12 @@ export function ActionButton() {
               </ToolButton>
             </Tooltip>
             <Tooltip
-              label={intl.formatMessage({ id: 'move.backward' })}
+              label="Move Backward"
               kbd={`#[`}
               id="TD-Tools-ArrowDown"
             >
               <ToolButton
-                aria-label={intl.formatMessage({ id: 'move.backward' })}
+                aria-label="Move Backward"
                 disabled={!hasSelection}
                 onClick={handleMoveBackward}
               >
@@ -281,12 +275,12 @@ export function ActionButton() {
               </ToolButton>
             </Tooltip>
             <Tooltip
-              label={intl.formatMessage({ id: 'move.forward' })}
+              label="Move Forward"
               kbd={`#]`}
               id="TD-Tools-ArrowUp"
             >
               <ToolButton
-                aria-label={intl.formatMessage({ id: 'move.forward' })}
+                aria-label="Move Forward"
                 disabled={!hasSelection}
                 onClick={handleMoveForward}
               >
@@ -294,21 +288,21 @@ export function ActionButton() {
               </ToolButton>
             </Tooltip>
             <Tooltip
-              label={intl.formatMessage({ id: 'move.to.front' })}
+              label="Move to Front"
               kbd={`#⇧]`}
               id="TD-Tools-PinTop"
             >
               <ToolButton
-                aria-label={intl.formatMessage({ id: 'move.to.front' })}
+                aria-label="Move to Front"
                 disabled={!hasSelection}
                 onClick={handleMoveToFront}
               >
                 <PinTopIcon />
               </ToolButton>
             </Tooltip>
-            <Tooltip label={intl.formatMessage({ id: 'reset.angle' })} id="TD-Tools-ResetAngle">
+            <Tooltip label="Reset Angle" id="TD-Tools-ResetAngle">
               <ToolButton
-                aria-label={intl.formatMessage({ id: 'reset.angle' })}
+                aria-label="Reset Angle"
                 disabled={!hasSelection}
                 onClick={handleResetAngle}
               >
@@ -318,9 +312,9 @@ export function ActionButton() {
           </ButtonsRow>
           <Divider />
           <ButtonsRow>
-            <Tooltip label={intl.formatMessage({ id: 'align.left' })} id="TD-Tools-AlignLeft">
+            <Tooltip label="Align Left" id="TD-Tools-AlignLeft">
               <ToolButton
-                aria-label={intl.formatMessage({ id: 'align.left' })}
+                aria-label="Align Left"
                 disabled={!hasTwoOrMore}
                 onClick={alignLeft}
               >
@@ -328,20 +322,20 @@ export function ActionButton() {
               </ToolButton>
             </Tooltip>
             <Tooltip
-              label={intl.formatMessage({ id: 'align.center.x' })}
+              label="Align Center X"
               id="TD-Tools-AlignCenterHorizontal"
             >
               <ToolButton
-                aria-label={intl.formatMessage({ id: 'align.center.x' })}
+                aria-label="Align Center X"
                 disabled={!hasTwoOrMore}
                 onClick={alignCenterHorizontal}
               >
                 <AlignCenterHorizontallyIcon />
               </ToolButton>
             </Tooltip>
-            <Tooltip label={intl.formatMessage({ id: 'align.right' })} id="TD-Tools-AlignRight">
+            <Tooltip label="Align Right" id="TD-Tools-AlignRight">
               <ToolButton
-                aria-label={intl.formatMessage({ id: 'align.right' })}
+                aria-label="Align Right"
                 disabled={!hasTwoOrMore}
                 onClick={alignRight}
               >
@@ -349,11 +343,11 @@ export function ActionButton() {
               </ToolButton>
             </Tooltip>
             <Tooltip
-              label={intl.formatMessage({ id: 'stretch.x' })}
+              label="Stretch X"
               id="TD-Tools-StretchHorizontal"
             >
               <ToolButton
-                aria-label={intl.formatMessage({ id: 'stretch.x' })}
+                aria-label="Stretch X"
                 disabled={!hasTwoOrMore}
                 onClick={stretchHorizontally}
               >
@@ -361,11 +355,11 @@ export function ActionButton() {
               </ToolButton>
             </Tooltip>
             <Tooltip
-              label={intl.formatMessage({ id: 'distribute.x' })}
+              label="Distribute X"
               id="TD-Tools-SpaceEvenlyHorizontal"
             >
               <ToolButton
-                aria-label={intl.formatMessage({ id: 'distribute.x' })}
+                aria-label="Distribute X"
                 disabled={!hasThreeOrMore}
                 onClick={distributeHorizontally}
               >
@@ -374,9 +368,9 @@ export function ActionButton() {
             </Tooltip>
           </ButtonsRow>
           <ButtonsRow>
-            <Tooltip label={intl.formatMessage({ id: 'align.top' })} id="TD-Tools-AlignTop">
+            <Tooltip label="Align Top" id="TD-Tools-AlignTop">
               <ToolButton
-                aria-label={intl.formatMessage({ id: 'align.top' })}
+                aria-label="Align Top"
                 disabled={!hasTwoOrMore}
                 onClick={alignTop}
               >
@@ -384,29 +378,29 @@ export function ActionButton() {
               </ToolButton>
             </Tooltip>
             <Tooltip
-              label={intl.formatMessage({ id: 'align.center.y' })}
+              label="Align Center Y"
               id="TD-Tools-AlignCenterVertical"
             >
               <ToolButton
-                aria-label={intl.formatMessage({ id: 'align.center.y' })}
+                aria-label="Align Center Y"
                 disabled={!hasTwoOrMore}
                 onClick={alignCenterVertical}
               >
                 <AlignCenterVerticallyIcon />
               </ToolButton>
             </Tooltip>
-            <Tooltip label={intl.formatMessage({ id: 'align.bottom' })} id="TD-Tools-AlignBottom">
+            <Tooltip label="Align Bottom" id="TD-Tools-AlignBottom">
               <ToolButton
-                aria-label={intl.formatMessage({ id: 'align.bottom' })}
+                aria-label="Align Bottom"
                 disabled={!hasTwoOrMore}
                 onClick={alignBottom}
               >
                 <AlignBottomIcon />
               </ToolButton>
             </Tooltip>
-            <Tooltip label={intl.formatMessage({ id: 'stretch.y' })} id="TD-Tools-StretchVertical">
+            <Tooltip label="Stretch Y" id="TD-Tools-StretchVertical">
               <ToolButton
-                aria-label={intl.formatMessage({ id: 'stretch.y' })}
+                aria-label="Stretch Y"
                 disabled={!hasTwoOrMore}
                 onClick={stretchVertically}
               >
@@ -414,11 +408,11 @@ export function ActionButton() {
               </ToolButton>
             </Tooltip>
             <Tooltip
-              label={intl.formatMessage({ id: 'distribute.y' })}
+              label="Distribute Y"
               id="TD-Tools-SpaceEvenlyVertical"
             >
               <ToolButton
-                aria-label={intl.formatMessage({ id: 'distribute.y' })}
+                aria-label="Distribute Y"
                 disabled={!hasThreeOrMore}
                 onClick={distributeVertically}
               >

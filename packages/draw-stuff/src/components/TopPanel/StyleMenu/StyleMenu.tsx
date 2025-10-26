@@ -6,7 +6,6 @@ import {
   TextAlignRightIcon,
 } from '@radix-ui/react-icons'
 import * as React from 'react'
-import { FormattedMessage, useIntl } from 'react-intl'
 import { Divider } from '~components/Primitives/Divider'
 import { DMCheckboxItem, DMContent, DMRadioItem } from '~components/Primitives/DropdownMenu'
 import { ToolButton } from '~components/Primitives/ToolButton'
@@ -105,8 +104,6 @@ const optionsSelector = (s: TDSnapshot) => {
 export const StyleMenu = React.memo(function ColorMenu() {
   const app = useTldrawApp()
 
-  const intl = useIntl()
-
   const theme = app.useStore(themeSelector)
 
   const keepOpen = app.useStore(keepOpenSelector)
@@ -196,8 +193,8 @@ export const StyleMenu = React.memo(function ColorMenu() {
       modal={false}
     >
       <DropdownMenu.Trigger asChild id="TD-Styles">
-        <ToolButton aria-label={intl.formatMessage({ id: 'styles' })} variant="text">
-          <FormattedMessage id="styles" />
+        <ToolButton aria-label="Styles" variant="text">
+          Styles
           <OverlapIcons
             style={{
               color: strokes[theme][displayedStyle.color as ColorStyle],
@@ -216,9 +213,9 @@ export const StyleMenu = React.memo(function ColorMenu() {
       </DropdownMenu.Trigger>
       <DMContent id="TD-StylesMenu" side="bottom" align="end" sideOffset={4} alignOffset={4}>
         <StyledRow variant="tall" id="TD-Styles-Color-Container">
-          <span>
-            <FormattedMessage id="style.menu.color" />
-          </span>
+            <span>
+              Color
+            </span>
           <ColorGrid>
             {Object.keys(strokes.light).map((style: string) => (
               <DropdownMenu.Item
@@ -231,7 +228,7 @@ export const StyleMenu = React.memo(function ColorMenu() {
                   variant="icon"
                   isActive={displayedStyle.color === style}
                   onClick={() => app.style({ color: style as ColorStyle })}
-                  aria-label={intl.formatMessage({ id: style })}
+                  aria-label={style}
                 >
                   <CircleIcon
                     size={18}
@@ -252,10 +249,10 @@ export const StyleMenu = React.memo(function ColorMenu() {
           onCheckedChange={handleToggleFilled}
           id="TD-Styles-Fill"
         >
-          <FormattedMessage id="style.menu.fill" />
+          Fill
         </DMCheckboxItem>
         <StyledRow id="TD-Styles-Dash-Container">
-          <FormattedMessage id="style.menu.dash" />
+          Dash
           <StyledGroup dir="ltr" value={displayedStyle.dash} onValueChange={handleDashChange}>
             {Object.values(DashStyle).map((style) => (
               <DMRadioItem
@@ -265,7 +262,7 @@ export const StyleMenu = React.memo(function ColorMenu() {
                 onSelect={preventEvent}
                 bp={breakpoints}
                 id={`TD-Styles-Dash-${style}`}
-                aria-label={intl.formatMessage({ id: style })}
+                aria-label={style}
               >
                 {DASH_ICONS[style as DashStyle]}
               </DMRadioItem>
@@ -273,7 +270,7 @@ export const StyleMenu = React.memo(function ColorMenu() {
           </StyledGroup>
         </StyledRow>
         <StyledRow id="TD-Styles-Size-Container">
-          <FormattedMessage id="style.menu.size" />
+          Size
           <StyledGroup dir="ltr" value={displayedStyle.size} onValueChange={handleSizeChange}>
             {Object.values(SizeStyle).map((sizeStyle) => (
               <DMRadioItem
@@ -283,7 +280,7 @@ export const StyleMenu = React.memo(function ColorMenu() {
                 onSelect={preventEvent}
                 bp={breakpoints}
                 id={`TD-Styles-Dash-${sizeStyle}`}
-                aria-label={intl.formatMessage({ id: sizeStyle })}
+                aria-label={sizeStyle}
               >
                 {SIZE_ICONS[sizeStyle as SizeStyle]}
               </DMRadioItem>
@@ -294,7 +291,7 @@ export const StyleMenu = React.memo(function ColorMenu() {
           <>
             <Divider />
             <StyledRow id="TD-Styles-Font-Container">
-              <FormattedMessage id="style.menu.font" />
+              Font
               <StyledGroup dir="ltr" value={displayedStyle.font} onValueChange={handleFontChange}>
                 {Object.values(FontStyle).map((fontStyle) => (
                   <DMRadioItem
@@ -312,7 +309,7 @@ export const StyleMenu = React.memo(function ColorMenu() {
             </StyledRow>
             {options === 'text' && (
               <StyledRow id="TD-Styles-Align-Container">
-                <FormattedMessage id="style.menu.align" />
+                Align
                 <StyledGroup
                   dir="ltr"
                   value={displayedStyle.textAlign}
@@ -342,7 +339,7 @@ export const StyleMenu = React.memo(function ColorMenu() {
           onCheckedChange={handleToggleKeepOpen}
           id="TD-Styles-Keep-Open"
         >
-          <FormattedMessage id="style.menu.keep.open" />
+          Keep Open
         </DMCheckboxItem>
       </DMContent>
     </DropdownMenu.Root>

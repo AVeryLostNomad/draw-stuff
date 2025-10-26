@@ -170,41 +170,41 @@ const InnerMenu = React.memo(function InnerMenu() {
       {hasSelection ? (
         <>
           <CMRowButton onClick={handleDuplicate} kbd="#D" id="TD-ContextMenu-Duplicate">
-            <FormattedMessage id="duplicate" />
+            Duplicate
           </CMRowButton>
           <CMRowButton onClick={handleFlipHorizontal} kbd="⇧H" id="TD-ContextMenu-Flip_Horizontal">
-            <FormattedMessage id="flip.horizontal" />
+            Flip Horizontal
           </CMRowButton>
           <CMRowButton onClick={handleFlipVertical} kbd="⇧V" id="TD-ContextMenu-Flip_Vertical">
-            <FormattedMessage id="flip.vertical" />
+            Flip Vertical
           </CMRowButton>
           <CMRowButton onClick={handleLock} kbd="#⇧L" id="TD-ContextMenu- Lock_Unlock">
-            <FormattedMessage id="lock" /> / <FormattedMessage id="unlock" />
+            Lock / Unlock
           </CMRowButton>
           {(hasTwoOrMore || hasGroupSelected) && <Divider />}
           {hasTwoOrMore && (
             <CMRowButton onClick={handleGroup} kbd="#G" id="TD-ContextMenu-Group">
-              <FormattedMessage id="group" />
+              Group
             </CMRowButton>
           )}
           {hasGroupSelected && (
             <CMRowButton onClick={handleGroup} kbd="#G" id="TD-ContextMenu-Ungroup">
-              <FormattedMessage id="ungroup" />
+              Ungroup
             </CMRowButton>
           )}
           <Divider />
           <ContextMenuSubMenu label={"Move"} id="TD-ContextMenu-Move">
             <CMRowButton onClick={handleMoveToFront} kbd="⇧]" id="TD-ContextMenu-Move-To_Front">
-              <FormattedMessage id="to.front" />
+              To Front
             </CMRowButton>
             <CMRowButton onClick={handleMoveForward} kbd="]" id="TD-ContextMenu-Move-Forward">
-              <FormattedMessage id="forward" />
+              Forward
             </CMRowButton>
             <CMRowButton onClick={handleMoveBackward} kbd="[" id="TD-ContextMenu-Move-Backward">
-              <FormattedMessage id="backward" />
+              Backward
             </CMRowButton>
             <CMRowButton onClick={handleMoveToBack} kbd="⇧[" id="TD-ContextMenu-Move-To_Back">
-              <FormattedMessage id="back" />
+              Back
             </CMRowButton>
           </ContextMenuSubMenu>
           <MoveToPageMenu />
@@ -213,13 +213,13 @@ const InnerMenu = React.memo(function InnerMenu() {
           )}
           <Divider />
           <CMRowButton onClick={handleCut} kbd="#X" id="TD-ContextMenu-Cut">
-            <FormattedMessage id="cut" />
+            Cut
           </CMRowButton>
           <CMRowButton onClick={handleCopy} kbd="#C" id="TD-ContextMenu-Copy">
-            <FormattedMessage id="copy" />
+            Copy
           </CMRowButton>
           <CMRowButton onClick={handlePaste} kbd="#V" id="TD-ContextMenu-Paste">
-            <FormattedMessage id="paste" />
+            Paste
           </CMRowButton>
           <Divider />
           <ContextMenuSubMenu
@@ -264,19 +264,19 @@ const InnerMenu = React.memo(function InnerMenu() {
           </ContextMenuSubMenu>
           <Divider />
           <CMRowButton onClick={handleDelete} kbd="⌫" id="TD-ContextMenu-Delete">
-            <FormattedMessage id="delete" />
+            Delete
           </CMRowButton>
         </>
       ) : (
         <>
           <CMRowButton onClick={handlePaste} kbd="#V" id="TD-ContextMenu-Paste">
-            <FormattedMessage id="paste" />
+            Paste
           </CMRowButton>
           <CMRowButton onClick={handleUndo} kbd="#Z" id="TD-ContextMenu-Undo">
-            <FormattedMessage id="undo" />
+            Undo
           </CMRowButton>
           <CMRowButton onClick={handleRedo} kbd="#⇧Z" id="TD-ContextMenu-Redo">
-            <FormattedMessage id="redo" />
+            Redo
           </CMRowButton>
           <ContextMenuSubMenu
             label={"Export As"}
@@ -362,7 +362,7 @@ function AlignDistributeSubMenu({
   return (
     <RadixContextMenu.Sub>
       <CMSubTriggerButton id="TD-ContextMenu-Align-Distribute-Trigger">
-        <FormattedMessage id="align.distribute" />
+        Align Distribute
       </CMSubTriggerButton>
       <RadixContextMenu.Portal container={container.current}>
         <RadixContextMenu.SubContent asChild sideOffset={4} alignOffset={-2}>
@@ -462,7 +462,7 @@ function MoveToPageMenu() {
   return (
     <RadixContextMenu.Sub>
       <CMSubTriggerButton>
-        <FormattedMessage id="move.to.page" />
+        Move To Page
       </CMSubTriggerButton>
       <RadixContextMenu.Portal container={container.current}>
         <RadixContextMenu.SubContent sideOffset={4} alignOffset={-2} asChild>

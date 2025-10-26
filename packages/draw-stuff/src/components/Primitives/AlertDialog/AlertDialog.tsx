@@ -1,6 +1,5 @@
 import * as AlertDialogPrimitive from '@radix-ui/react-alert-dialog'
 import * as React from 'react'
-import { FormattedMessage, useIntl } from 'react-intl'
 import { DialogState, useDialog } from '~hooks'
 import { styled } from '~styles'
 
@@ -45,10 +44,9 @@ export const AlertDialogCancel = AlertDialogPrimitive.Cancel
 
 export const AlertDialog = ({ container }: { container: any }) => {
   const { setDialogState, dialogState, onCancel, onNo, onYes } = useDialog()
-  const intl = useIntl()
   const descriptions: Record<DialogState, string> = {
-    saveFirstTime: intl.formatMessage({ id: 'dialog.save.firsttime' }),
-    saveAgain: intl.formatMessage({ id: 'dialog.save.again' }),
+    saveFirstTime: "Save your project for the first time?",
+    saveAgain: "Save your project again?",
   }
 
   return (
@@ -74,7 +72,7 @@ export const AlertDialog = ({ container }: { container: any }) => {
                   setDialogState(null)
                 }}
               >
-                <FormattedMessage id="dialog.cancel" />
+                Cancel
               </Button>
             </AlertDialogCancel>
           )}
@@ -87,7 +85,7 @@ export const AlertDialog = ({ container }: { container: any }) => {
                     setDialogState(null)
                   }}
                 >
-                  <FormattedMessage id="dialog.no" />
+                  No
                 </Button>
               </AlertDialogAction>
             )}
@@ -100,7 +98,7 @@ export const AlertDialog = ({ container }: { container: any }) => {
                     setDialogState(null)
                   }}
                 >
-                  <FormattedMessage id="dialog.yes" />
+                  Yes
                 </Button>
               </AlertDialogAction>
             )}

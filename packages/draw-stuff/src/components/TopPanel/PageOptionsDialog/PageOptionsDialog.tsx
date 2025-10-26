@@ -1,7 +1,6 @@
 import * as Dialog from '@radix-ui/react-alert-dialog'
 import { MixerVerticalIcon, Pencil1Icon } from '@radix-ui/react-icons'
 import * as React from 'react'
-import { FormattedMessage, useIntl } from 'react-intl'
 import { Divider } from '~components/Primitives/Divider'
 import { IconButton } from '~components/Primitives/IconButton/IconButton'
 import { RowButton, RowButtonProps } from '~components/Primitives/RowButton'
@@ -24,7 +23,6 @@ interface PageOptionsDialogProps {
 
 export function PageOptionsDialog({ page, onOpen, onClose }: PageOptionsDialogProps) {
   const app = useTldrawApp()
-  const intl = useIntl()
 
   const [isOpen, setIsOpen] = React.useState(false)
   const [pageName, setPageName] = React.useState(page.name || 'Page')
@@ -152,7 +150,7 @@ export function PageOptionsDialog({ page, onOpen, onClose }: PageOptionsDialogPr
         <StyledDialogContent dir="ltr" onKeyDown={stopPropagation} onKeyUp={stopPropagation}>
           <TextField
             ref={rInput}
-            placeholder={intl.formatMessage({ id: 'page.name' })}
+            placeholder="Page Name"
             value={pageName}
             onChange={handleTextFieldChange}
             onKeyDown={handleTextFieldKeyDown}
@@ -160,15 +158,15 @@ export function PageOptionsDialog({ page, onOpen, onClose }: PageOptionsDialogPr
           />
           <Divider />
           <DialogAction onSelect={handleDuplicate}>
-            <FormattedMessage id="duplicate" />
+            Duplicate
           </DialogAction>
           <DialogAction disabled={!canDelete} onSelect={handleDelete}>
-            <FormattedMessage id="delete" />
+            Delete
           </DialogAction>
           <Divider />
           <Dialog.Cancel asChild>
             <RowButton>
-              <FormattedMessage id="cancel" />
+              Cancel
             </RowButton>
           </Dialog.Cancel>
         </StyledDialogContent>

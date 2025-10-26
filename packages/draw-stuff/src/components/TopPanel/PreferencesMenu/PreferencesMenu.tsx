@@ -1,5 +1,4 @@
 import * as React from 'react'
-import { FormattedMessage, useIntl } from 'react-intl'
 import { Divider } from '~components/Primitives/Divider'
 import { DMCheckboxItem, DMSubMenu } from '~components/Primitives/DropdownMenu'
 import { useTldrawApp } from '~hooks'
@@ -12,7 +11,6 @@ const DockPosition = ['bottom', 'left', 'right', 'top']
 
 export function PreferencesMenu() {
   const app = useTldrawApp()
-  const intl = useIntl()
 
   const settings = app.useStore(settingsSelector)
 
@@ -55,32 +53,32 @@ export function PreferencesMenu() {
   )
 
   return (
-    <DMSubMenu label={intl.formatMessage({ id: 'menu.preferences' })} id="TD-MenuItem-Preferences">
+    <DMSubMenu label="Preferences" id="TD-MenuItem-Preferences">
       <DMCheckboxItem
         checked={settings.isDarkMode}
         onCheckedChange={toggleDarkMode}
         kbd="#⇧D"
         id="TD-MenuItem-Preferences-Dark_Mode"
-        ariaLabel={intl.formatMessage({ id: 'preferences.dark.mode' })}
+        ariaLabel="Dark Mode"
       >
-        <FormattedMessage id="preferences.dark.mode" />
+        Dark Mode
       </DMCheckboxItem>
       <DMCheckboxItem
         checked={settings.isFocusMode}
         onCheckedChange={toggleFocusMode}
         kbd="#."
         id="TD-MenuItem-Preferences-Focus_Mode"
-        ariaLabel={intl.formatMessage({ id: 'preferences.focus.mode' })}
+        ariaLabel="Focus Mode"
       >
-        <FormattedMessage id="preferences.focus.mode" />
+        Focus Mode
       </DMCheckboxItem>
       <DMCheckboxItem
         checked={settings.isDebugMode}
         onCheckedChange={toggleDebugMode}
         id="TD-MenuItem-Preferences-Debug_Mode"
-        ariaLabel={intl.formatMessage({ id: 'preferences.debug.mode' })}
+        ariaLabel="Debug Mode"
       >
-        <FormattedMessage id="preferences.debug.mode" />
+        Debug Mode
       </DMCheckboxItem>
       <Divider />
       <DMCheckboxItem
@@ -88,27 +86,27 @@ export function PreferencesMenu() {
         onCheckedChange={toggleGrid}
         kbd="#⇧G"
         id="TD-MenuItem-Preferences-Grid"
-        ariaLabel={intl.formatMessage({ id: 'preferences.show.grid' })}
+        ariaLabel="Show Grid"
       >
-        <FormattedMessage id="preferences.show.grid" />
+        Show Grid
       </DMCheckboxItem>
       <DMCheckboxItem
         checked={settings.isCadSelectMode}
         onCheckedChange={toggleCadSelectMode}
         id="TD-MenuItem-Preferences-Cad_Selection"
-        ariaLabel={intl.formatMessage({ id: 'preferences.use.cad.selection' })}
+        ariaLabel="Use CAD Selection"
       >
-        <FormattedMessage id="preferences.use.cad.selection" />
+        Use CAD Selection
       </DMCheckboxItem>
       <DMCheckboxItem
         checked={settings.keepStyleMenuOpen}
         onCheckedChange={toggleKeepStyleMenuOpen}
         id="TD-MenuItem-Preferences-Style_menu"
-        ariaLabel={intl.formatMessage({ id: 'preferences.keep.stylemenu.open' })}
+        ariaLabel="Keep Style Menu Open"
       >
-        <FormattedMessage id="preferences.keep.stylemenu.open" />
+        Keep Style Menu Open
       </DMCheckboxItem>
-      <DMSubMenu label={intl.formatMessage({ id: 'dock.position' })}>
+      <DMSubMenu label="Dock Position">
         {DockPosition.map((position) => (
           <DMCheckboxItem
             key={position}
@@ -118,12 +116,12 @@ export function PreferencesMenu() {
             ariaLabel={`DockPosition-${position}`}
           >
             <StyledText>
-              <FormattedMessage id={position} />
+              {position}
             </StyledText>
           </DMCheckboxItem>
         ))}
       </DMSubMenu>
-      <DMSubMenu label={intl.formatMessage({ id: 'export.background' })}>
+      <DMSubMenu label="Export Background">
         {Object.values(TDExportBackground).map((exportBackground) => (
           <DMCheckboxItem
             key={exportBackground}
@@ -133,7 +131,7 @@ export function PreferencesMenu() {
             ariaLabel={`ExportBackground-${exportBackground}`}
           >
             <StyledText>
-              <FormattedMessage id={exportBackground as string} />
+              {exportBackground}
             </StyledText>
           </DMCheckboxItem>
         ))}

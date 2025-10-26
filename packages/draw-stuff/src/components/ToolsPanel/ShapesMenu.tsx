@@ -1,7 +1,6 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { CircleIcon, SquareIcon, VercelLogoIcon } from '@radix-ui/react-icons'
 import * as React from 'react'
-import { useIntl } from 'react-intl'
 import { Panel } from '~components/Primitives/Panel'
 import { ToolButton } from '~components/Primitives/ToolButton'
 import { Tooltip } from '~components/Primitives/Tooltip'
@@ -41,7 +40,6 @@ export const ShapesMenu = React.memo(function ShapesMenu({
   isToolLocked,
 }: ShapesMenuProps) {
   const app = useTldrawApp()
-  const intl = useIntl()
 
   const dockPosition = app.useStore(dockPositionState)
 
@@ -84,7 +82,7 @@ export const ShapesMenu = React.memo(function ShapesMenu({
           isToolLocked={isActive && isToolLocked}
           isActive={isActive}
           onKeyDown={handleKeyDown}
-          aria-label={intl.formatMessage({ id: 'shapes' })}
+          aria-label="Shapes"
         >
           {shapeShapeIcons[lastActiveTool]}
         </ToolButton>
@@ -94,13 +92,13 @@ export const ShapesMenu = React.memo(function ShapesMenu({
           {shapeShapes.map((shape, i) => (
             <Tooltip
               key={shape}
-              label={intl.formatMessage({ id: shape })}
+              label={shape}
               kbd={(4 + i).toString()}
               id={`TD-PrimaryTools-Shapes-${shape}`}
             >
               <DropdownMenu.Item asChild>
                 <ToolButton
-                  aria-label={intl.formatMessage({ id: shape })}
+                  aria-label={shape}
                   variant="primary"
                   onClick={() => {
                     app.selectTool(shape)

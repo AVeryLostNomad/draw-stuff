@@ -1,5 +1,4 @@
 import * as React from 'react'
-import { FormattedMessage } from 'react-intl'
 import { MenuContent } from '~components/Primitives/MenuContent'
 import { RowButton } from '~components/Primitives/RowButton'
 import { useTldrawApp } from '~hooks'
@@ -41,7 +40,7 @@ export const BackToContent = React.memo(function BackToContent() {
   return (
     <BackToContentContainer id="TD-Tools-Back_to_content" style={{ ...style }}>
       <RowButton onClick={app.zoomToContent}>
-        <FormattedMessage id="zoom.to.content" />
+        Zoom to Content
       </RowButton>
     </BackToContentContainer>
   )

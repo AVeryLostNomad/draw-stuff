@@ -1,7 +1,6 @@
 import * as Dialog from '@radix-ui/react-dialog'
 import { Cross2Icon } from '@radix-ui/react-icons'
 import * as React from 'react'
-import { FormattedMessage, useIntl } from 'react-intl'
 import { IconButton } from '~components/Primitives/IconButton'
 import { Kbd } from '~components/Primitives/Kbd'
 import { RowButton } from '~components/Primitives/RowButton'
@@ -14,72 +13,56 @@ export function KeyboardShortcutDialog({
 }: {
   onOpenChange?: (open: boolean) => void
 }) {
-  const intl = useIntl()
   const container = useContainer()
 
   const shortcuts = {
     Tools: [
-      { label: intl.formatMessage({ id: 'select' }), kbd: '1' },
-      { label: intl.formatMessage({ id: 'draw' }), kbd: '2' },
-      { label: intl.formatMessage({ id: 'eraser' }), kbd: '3' },
-      { label: intl.formatMessage({ id: 'rectangle' }), kbd: '4' },
-      { label: intl.formatMessage({ id: 'ellipse' }), kbd: '5' },
-      { label: intl.formatMessage({ id: 'triangle' }), kbd: '6' },
-      { label: intl.formatMessage({ id: 'line' }), kbd: '7' },
-      { label: intl.formatMessage({ id: 'arrow' }), kbd: '8' },
-      { label: intl.formatMessage({ id: 'text' }), kbd: '9' },
-      { label: intl.formatMessage({ id: 'sticky' }), kbd: '0' },
+      { label: 'Select', kbd: '1' },
+      { label: 'Draw', kbd: '2' },
+      { label: 'Eraser', kbd: '3' },
+      { label: 'Rectangle', kbd: '4' },
+      { label: 'Ellipse', kbd: '5' },
+      { label: 'Triangle', kbd: '6' },
+      { label: 'Line', kbd: '7' },
+      { label: 'Arrow', kbd: '8' },
+      { label: 'Text', kbd: '9' },
+      { label: 'Sticky', kbd: '0' },
     ],
     View: [
-      { label: intl.formatMessage({ id: 'zoom.in' }), kbd: '#+' },
-      { label: intl.formatMessage({ id: 'zoom.out' }), kbd: '#-' },
-      { label: `${intl.formatMessage({ id: 'zoom.to' })} 100%`, kbd: '⇧+0' },
-      { label: intl.formatMessage({ id: 'zoom.to.fit' }), kbd: '⇧+1' },
-      { label: intl.formatMessage({ id: 'zoom.to.selection' }), kbd: '⇧+2' },
-      { label: intl.formatMessage({ id: 'preferences.dark.mode' }), kbd: '#⇧D' },
-      { label: intl.formatMessage({ id: 'preferences.focus.mode' }), kbd: '#.' },
-      { label: intl.formatMessage({ id: 'preferences.show.grid' }), kbd: '#⇧G' },
+      { label: 'Zoom In', kbd: '#+' },
+      { label: 'Zoom Out', kbd: '#-' },
+      { label: 'Zoom To 100%', kbd: '⇧+0' },
+      { label: 'Zoom To Fit', kbd: '⇧+1' },
+      { label: 'Zoom To Selection', kbd: '⇧+2' },
+      { label: 'Dark Mode', kbd: '#⇧D' },
+      { label: 'Focus Mode', kbd: '#.' },
+      { label: 'Show Grid', kbd: '#⇧G' },
     ],
     Transform: [
-      { label: intl.formatMessage({ id: 'flip.horizontal' }), kbd: '⇧H' },
-      { label: intl.formatMessage({ id: 'flip.vertical' }), kbd: '⇧V' },
-      {
-        label: `${intl.formatMessage({ id: 'lock' })} / ${intl.formatMessage({ id: 'unlock' })}`,
-        kbd: '#⇧L',
-      },
-      {
-        label: `${intl.formatMessage({ id: 'move' })} ${intl.formatMessage({ id: 'to.front' })}`,
-        kbd: '⇧]',
-      },
-      {
-        label: `${intl.formatMessage({ id: 'move' })} ${intl.formatMessage({ id: 'forward' })}`,
-        kbd: ']',
-      },
-      {
-        label: `${intl.formatMessage({ id: 'move' })} ${intl.formatMessage({ id: 'backward' })}`,
-        kbd: '[',
-      },
-      {
-        label: `${intl.formatMessage({ id: 'move' })} ${intl.formatMessage({ id: 'back' })}`,
-        kbd: '⇧[',
-      },
+      { label: 'Flip Horizontal', kbd: '⇧H' },
+      { label: 'Flip Vertical', kbd: '⇧V' },
+      { label: 'Lock / Unlock', kbd: '#⇧L' },
+      { label: 'Move To Front', kbd: '⇧]' },
+      { label: 'Move Forward', kbd: ']' },
+      { label: 'Move Backward', kbd: '[' },
+      { label: 'Move To Back', kbd: '⇧[' },
     ],
     File: [
-      { label: intl.formatMessage({ id: 'new.project' }), kbd: '#N' },
-      { label: intl.formatMessage({ id: 'open' }), kbd: '#O' },
-      { label: intl.formatMessage({ id: 'save' }), kbd: '#S' },
-      { label: intl.formatMessage({ id: 'save.as' }), kbd: '#⇧S' },
-      { label: intl.formatMessage({ id: 'upload.media' }), kbd: '#U' },
+      { label: 'New Project', kbd: '#N' },
+      { label: 'Open', kbd: '#O' },
+      { label: 'Save', kbd: '#S' },
+      { label: 'Save As', kbd: '#⇧S' },
+      { label: 'Upload Media', kbd: '#U' },
     ],
     Edit: [
-      { label: intl.formatMessage({ id: 'undo' }), kbd: '#Z' },
-      { label: intl.formatMessage({ id: 'redo' }), kbd: '#⇧Z' },
-      { label: intl.formatMessage({ id: 'cut' }), kbd: '#X' },
-      { label: intl.formatMessage({ id: 'copy' }), kbd: '#C' },
-      { label: intl.formatMessage({ id: 'paste' }), kbd: '#V' },
-      { label: intl.formatMessage({ id: 'select.all' }), kbd: '#A' },
-      { label: intl.formatMessage({ id: 'delete' }), kbd: '⌫' },
-      { label: intl.formatMessage({ id: 'duplicate' }), kbd: '#D' },
+      { label: 'Undo', kbd: '#Z' },
+      { label: 'Redo', kbd: '#⇧Z' },
+      { label: 'Cut', kbd: '#X' },
+      { label: 'Copy', kbd: '#C' },
+      { label: 'Paste', kbd: '#V' },
+      { label: 'Select All', kbd: '#A' },
+      { label: 'Delete', kbd: '⌫' },
+      { label: 'Duplicate', kbd: '#D' },
     ],
   }
 
@@ -88,14 +71,14 @@ export function KeyboardShortcutDialog({
       {/* // todo: hide if no keyboard is attached */}
       <Dialog.Trigger asChild>
         <RowButton id="TD-HelpItem-Keyboard" variant="wide">
-          <FormattedMessage id="keyboard.shortcuts" />
+          Keyboard Shortcuts
         </RowButton>
       </Dialog.Trigger>
       <Dialog.Portal container={container.current}>
         <DialogOverlay />
         <DialogContent>
           <DialogTitle>
-            <FormattedMessage id="keyboard.shortcuts" />
+            Keyboard Shortcuts
             <Dialog.Close asChild>
               <DialogIconButton>
                 <Cross2Icon />
@@ -106,7 +89,7 @@ export function KeyboardShortcutDialog({
             {Object.entries(shortcuts).map(([key, value]) => (
               <StyledSection key={key}>
                 <Label>
-                  <FormattedMessage id={`menu.${key.toLocaleLowerCase()}`} />
+                  {key}
                 </Label>
                 <ContentItem>
                   {value.map((shortcut) => (

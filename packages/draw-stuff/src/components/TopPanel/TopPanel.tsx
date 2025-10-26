@@ -1,5 +1,4 @@
 import * as React from 'react'
-import { useIntl } from 'react-intl'
 import { Panel } from '~components/Primitives/Panel'
 import { ToolButton, ToolButtonWithTooltip } from '~components/Primitives/ToolButton'
 import { UndoIcon } from '~components/Primitives/icons'
@@ -29,7 +28,6 @@ export function _TopPanel({
   showMultiplayerMenu,
 }: TopPanelProps) {
   const app = useTldrawApp()
-  const intl = useIntl()
 
   return (
     <StyledTopPanel>
@@ -49,19 +47,19 @@ export function _TopPanel({
             <>
               <ToolButtonWithTooltip
                 kbd={'#Z'}
-                label={intl.formatMessage({ id: 'undo' })}
+                label="Undo"
                 onClick={app.undo}
                 id="TD-TopPanel-Undo"
-                aria-label={intl.formatMessage({ id: 'undo' })}
+                aria-label="Undo"
               >
                 <UndoIcon />
               </ToolButtonWithTooltip>
               <ToolButtonWithTooltip
                 kbd={'#⇧Z'}
-                label={intl.formatMessage({ id: 'redo' })}
+                label="Redo"
                 onClick={app.redo}
                 id="TD-TopPanel-Redo"
-                aria-label={intl.formatMessage({ id: 'redo' })}
+                aria-label="Redo"
               >
                 <UndoIcon flipHorizontal />
               </ToolButtonWithTooltip>

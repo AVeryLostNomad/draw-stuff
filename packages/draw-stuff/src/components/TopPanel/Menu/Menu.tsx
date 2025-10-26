@@ -2,7 +2,6 @@ import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { HamburgerMenuIcon } from '@radix-ui/react-icons'
 import { supported } from 'browser-fs-access'
 import * as React from 'react'
-import { FormattedMessage, useIntl } from 'react-intl'
 import { FilenameDialog } from '~components/Primitives/AlertDialog'
 import { Divider } from '~components/Primitives/Divider'
 import { DMContent, DMItem, DMSubMenu, DMTriggerIcon } from '~components/Primitives/DropdownMenu'
@@ -26,7 +25,6 @@ const disableAssetsSelector = (s: TDSnapshot) => {
 
 export const Menu = React.memo(function Menu({ readOnly }: MenuProps) {
   const app = useTldrawApp()
-  const intl = useIntl()
   const [openDialog, setOpenDialog] = React.useState(false)
 
   const numberOfSelectedIds = app.useStore(numberOfSelectedIdsSelector)
@@ -136,33 +134,33 @@ export const Menu = React.memo(function Menu({ readOnly }: MenuProps) {
         >
           {showFileMenu && (
             <DMSubMenu
-              label={`${intl.formatMessage({ id: 'menu.file' })}...`}
+              label="File..."
               id="TD-MenuItem-File"
             >
               {app.callbacks.onNewProject && (
                 <DMItem onClick={onNewProject} kbd="#N" id="TD-MenuItem-File-New_Project">
-                  <FormattedMessage id="new.project" />
+                  New Project
                 </DMItem>
               )}
               {app.callbacks.onOpenProject && (
                 <DMItem onClick={onOpenProject} kbd="#O" id="TD-MenuItem-File-Open">
-                  <FormattedMessage id="open" />
+                  Open
                   ...
                 </DMItem>
               )}
               {app.callbacks.onSaveProject && (
                 <DMItem onClick={onSaveProject} kbd="#S" id="TD-MenuItem-File-Save">
-                  <FormattedMessage id="save" />
+                  Save
                 </DMItem>
               )}
               {app.callbacks.onSaveProjectAs && (
                 <DMItem onClick={handleSaveProjectAs} kbd="#⇧S" id="TD-MenuItem-File-Save_As">
-                  <FormattedMessage id="save.as" />
+                  Save As
                   ...
                 </DMItem>
               )}
               <DMSubMenu
-                label={`${intl.formatMessage({ id: 'export.as' })}...`}
+                label="Export As..."
                 size="small"
                 id="TD-MenuItem-Export"
               >
@@ -186,13 +184,13 @@ export const Menu = React.memo(function Menu({ readOnly }: MenuProps) {
                 <>
                   <Divider />
                   <DMItem onClick={handleUploadMedia} kbd="#U" id="TD-MenuItem-File-Upload_Media">
-                    <FormattedMessage id="upload.media" />
+                    Upload Media
                   </DMItem>
                 </>
               )}
             </DMSubMenu>
           )}
-          <DMSubMenu label={`${intl.formatMessage({ id: 'menu.edit' })}...`} id="TD-MenuItem-Edit">
+          <DMSubMenu label="Edit..." id="TD-MenuItem-Edit">
             <DMItem
               onSelect={preventEvent}
               onClick={app.undo}
@@ -200,7 +198,7 @@ export const Menu = React.memo(function Menu({ readOnly }: MenuProps) {
               kbd="#Z"
               id="TD-MenuItem-Edit-Undo"
             >
-              <FormattedMessage id="undo" />
+              Undo
             </DMItem>
             <DMItem
               onSelect={preventEvent}
@@ -209,7 +207,7 @@ export const Menu = React.memo(function Menu({ readOnly }: MenuProps) {
               kbd="#⇧Z"
               id="TD-MenuItem-Edit-Redo"
             >
-              <FormattedMessage id="redo" />
+              Redo
             </DMItem>
             <Divider />
             <DMItem
@@ -219,7 +217,7 @@ export const Menu = React.memo(function Menu({ readOnly }: MenuProps) {
               kbd="#X"
               id="TD-MenuItem-Edit-Cut"
             >
-              <FormattedMessage id="cut" />
+              Cut
             </DMItem>
             <DMItem
               onSelect={preventEvent}
@@ -228,7 +226,7 @@ export const Menu = React.memo(function Menu({ readOnly }: MenuProps) {
               kbd="#C"
               id="TD-MenuItem-Edit-Copy"
             >
-              <FormattedMessage id="copy" />
+              Copy
             </DMItem>
             <DMItem
               onSelect={preventEvent}
@@ -236,11 +234,11 @@ export const Menu = React.memo(function Menu({ readOnly }: MenuProps) {
               kbd="#V"
               id="TD-MenuItem-Edit-Paste"
             >
-              <FormattedMessage id="paste" />
+              Paste
             </DMItem>
             <Divider />
             <DMSubMenu
-              label={`${intl.formatMessage({ id: 'copy.as' })}...`}
+              label="Copy As..."
               size="small"
               id="TD-MenuItem-Copy-As"
             >
@@ -262,7 +260,7 @@ export const Menu = React.memo(function Menu({ readOnly }: MenuProps) {
               kbd="#A"
               id="TD-MenuItem-Select_All"
             >
-              <FormattedMessage id="select.all" />
+              Select All
             </DMItem>
             <DMItem
               onSelect={preventEvent}
@@ -270,7 +268,7 @@ export const Menu = React.memo(function Menu({ readOnly }: MenuProps) {
               onClick={handleSelectNone}
               id="TD-MenuItem-Select_None"
             >
-              <FormattedMessage id="select.none" />
+              Select None
             </DMItem>
             <Divider />
             <DMItem
@@ -279,17 +277,17 @@ export const Menu = React.memo(function Menu({ readOnly }: MenuProps) {
               kbd="⌫"
               id="TD-MenuItem-Delete"
             >
-              <FormattedMessage id="delete" />
+              Delete
             </DMItem>
           </DMSubMenu>
-          <DMSubMenu label={intl.formatMessage({ id: 'menu.view' })} id="TD-MenuItem-Edit">
+          <DMSubMenu label="View" id="TD-MenuItem-Edit">
             <DMItem
               onSelect={preventEvent}
               onClick={app.zoomIn}
               kbd="#+"
               id="TD-MenuItem-View-ZoomIn"
             >
-              <FormattedMessage id="zoom.in" />
+              Zoom In
             </DMItem>
             <DMItem
               onSelect={preventEvent}
@@ -297,7 +295,7 @@ export const Menu = React.memo(function Menu({ readOnly }: MenuProps) {
               kbd="#-"
               id="TD-MenuItem-View-ZoomOut"
             >
-              <FormattedMessage id="zoom.out" />
+              Zoom Out
             </DMItem>
             <DMItem
               onSelect={preventEvent}
@@ -305,7 +303,7 @@ export const Menu = React.memo(function Menu({ readOnly }: MenuProps) {
               kbd="⇧+0"
               id="TD-MenuItem-View-ZoomTo100"
             >
-              <FormattedMessage id="zoom.to" /> 100%
+              Zoom To 100%
             </DMItem>
             <DMItem
               onSelect={preventEvent}
@@ -313,7 +311,7 @@ export const Menu = React.memo(function Menu({ readOnly }: MenuProps) {
               kbd="⇧+1"
               id="TD-MenuItem-View-ZoomToFit"
             >
-              <FormattedMessage id="zoom.to.fit" />
+              Zoom To Fit
             </DMItem>
             <DMItem
               onSelect={preventEvent}
@@ -321,7 +319,7 @@ export const Menu = React.memo(function Menu({ readOnly }: MenuProps) {
               kbd="⇧+2"
               id="TD-MenuItem-View-ZoomToSelection"
             >
-              <FormattedMessage id="zoom.to.selection" />
+              Zoom To Selection
             </DMItem>
           </DMSubMenu>
           <Divider />

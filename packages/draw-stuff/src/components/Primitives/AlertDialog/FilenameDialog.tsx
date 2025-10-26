@@ -1,7 +1,6 @@
 import * as Dialog from '@radix-ui/react-alert-dialog'
 import { Pencil1Icon } from '@radix-ui/react-icons'
 import * as React from 'react'
-import { FormattedMessage, useIntl } from 'react-intl'
 import { useContainer, useTldrawApp } from '~hooks'
 import { styled } from '~styles'
 import { TextField } from '../TextField'
@@ -15,7 +14,6 @@ interface FilenameDialogProps {
 export const FilenameDialog = ({ isOpen, onClose }: FilenameDialogProps) => {
   const app = useTldrawApp()
   const container = useContainer()
-  const intl = useIntl()
   const [filename, setFilename] = React.useState(app.document.name)
 
   const handleChange = React.useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
@@ -47,7 +45,7 @@ export const FilenameDialog = ({ isOpen, onClose }: FilenameDialogProps) => {
         <StyledDialogOverlay onPointerDown={onClose} />
         <StyledDialogContent dir="ltr" onKeyDown={stopPropagation} onKeyUp={stopPropagation}>
           <Input
-            placeholder={intl.formatMessage({ id: 'enter.file.name' })}
+            placeholder="Enter file name"
             value={filename}
             onChange={handleChange}
             onKeyDown={handleTextFieldKeyDown}
@@ -56,7 +54,7 @@ export const FilenameDialog = ({ isOpen, onClose }: FilenameDialogProps) => {
           <ActionWrapper>
             <Dialog.Action asChild>
               <Button onClick={onClose}>
-                <FormattedMessage id="cancel" />
+                Cancel
               </Button>
             </Dialog.Action>
             <Dialog.Action asChild>
@@ -69,7 +67,7 @@ export const FilenameDialog = ({ isOpen, onClose }: FilenameDialogProps) => {
                   onClose()
                 }}
               >
-                <FormattedMessage id="save" />
+                Save
               </Button>
             </Dialog.Action>
           </ActionWrapper>

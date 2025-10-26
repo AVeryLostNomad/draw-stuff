@@ -8,7 +8,6 @@ import {
 } from '@radix-ui/react-icons'
 import * as Popover from '@radix-ui/react-popover'
 import * as React from 'react'
-import { FormattedMessage } from 'react-intl'
 import { Divider } from '~components/Primitives/Divider'
 import { MenuContent } from '~components/Primitives/MenuContent'
 import { RowButton } from '~components/Primitives/RowButton'
@@ -51,12 +50,13 @@ export function HelpPanel() {
 }
 
 const linksData = [
-  { id: 'tldraw-beta', icon: ExternalLinkIcon, url: 'https://beta.tldraw.com' },
-  { id: 'github', icon: GitHubLogoIcon, url: 'https://github.com/tldraw/tldraw' },
-  { id: 'twitter', icon: TwitterLogoIcon, url: 'https://twitter.com/tldraw' },
-  { id: 'discord', icon: DiscordIcon, url: 'https://discord.gg/SBBEVCA4PG' },
+  { id: 'tldraw-beta', label: 'tldraw Beta', icon: ExternalLinkIcon, url: 'https://beta.tldraw.com' },
+  { id: 'github', label: 'GitHub', icon: GitHubLogoIcon, url: 'https://github.com/tldraw/tldraw' },
+  { id: 'twitter', label: 'Twitter', icon: TwitterLogoIcon, url: 'https://twitter.com/tldraw' },
+  { id: 'discord', label: 'Discord', icon: DiscordIcon, url: 'https://discord.gg/SBBEVCA4PG' },
   {
     id: 'become.a.sponsor',
+    label: 'Become a Sponsor',
     icon: HeartFilledIcon,
     url: 'https://github.com/sponsors/steveruizok',
   },
@@ -68,7 +68,7 @@ const Links = () => {
       {linksData.map((item) => (
         <a key={item.id} href={item.url} target="_blank" rel="nofollow">
           <RowButton id={`TD-Link-${item.id}`} variant="wide">
-            <FormattedMessage id={item.id} />
+            {item.label}
             <SmallIcon>
               <item.icon />
             </SmallIcon>

@@ -1,7 +1,6 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { CheckIcon, PlusIcon } from '@radix-ui/react-icons'
 import * as React from 'react'
-import { FormattedMessage, useIntl } from 'react-intl'
 import { Divider } from '~components/Primitives/Divider'
 import { DMContent } from '~components/Primitives/DropdownMenu'
 import { RowButton } from '~components/Primitives/RowButton'
@@ -21,8 +20,6 @@ const currentPageIdSelector = (s: TDSnapshot) => s.document.pages[s.appState.cur
 
 export function PageMenu() {
   const app = useTldrawApp()
-
-  const intl = useIntl()
 
   const rIsOpen = React.useRef(false)
 
@@ -51,7 +48,7 @@ export function PageMenu() {
   return (
     <DropdownMenu.Root dir="ltr" open={isOpen} onOpenChange={handleOpenChange}>
       <DropdownMenu.Trigger dir="ltr" asChild id="TD-Page">
-        <ToolButton variant="text">{currentPageName || intl.formatMessage({ id: 'page' })}</ToolButton>
+        <ToolButton variant="text">{currentPageName || "Page"}</ToolButton>
       </DropdownMenu.Trigger>
       <DMContent variant="menu" align="start" sideOffset={4}>
         {isOpen && <PageMenuContent onClose={handleClose} />}
@@ -62,13 +59,12 @@ export function PageMenu() {
 
 function PageMenuContent({ onClose }: { onClose: () => void }) {
   const app = useTldrawApp()
-  const intl = useIntl()
 
   const sortedPages = app.useStore(sortedSelector)
 
   const currentPageId = app.useStore(currentPageIdSelector)
 
-  const defaultPageName = intl.formatMessage({ id: 'page' })
+  const defaultPageName = 'Page'
 
   const handleCreatePage = React.useCallback(() => {
     const pageName =
@@ -157,7 +153,7 @@ function PageMenuContent({ onClose }: { onClose: () => void }) {
       <DropdownMenu.Item onSelect={handleCreatePage} asChild>
         <RowButton>
           <span>
-            <FormattedMessage id="create.page" />
+            Create Page
           </span>
           <SmallIcon>
             <PlusIcon />

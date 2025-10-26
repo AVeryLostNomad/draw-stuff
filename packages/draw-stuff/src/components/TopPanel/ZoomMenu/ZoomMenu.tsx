@@ -1,6 +1,5 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import * as React from 'react'
-import { FormattedMessage } from 'react-intl'
 import { DMContent, DMItem } from '~components/Primitives/DropdownMenu'
 import { ToolButton } from '~components/Primitives/ToolButton'
 import { preventEvent } from '~components/preventEvent'
@@ -24,16 +23,16 @@ export const ZoomMenu = function ZoomMenu() {
       </DropdownMenu.Trigger>
       <DMContent align="end">
         <DMItem onSelect={preventEvent} onClick={app.zoomIn} kbd="#+" id="TD-Zoom-Zoom_In">
-          <FormattedMessage id="zoom.in" />
+          Zoom In
         </DMItem>
         <DMItem onSelect={preventEvent} onClick={app.zoomOut} kbd="#−" id="TD-Zoom-Zoom_Out">
-          <FormattedMessage id="zoom.out" />
+          Zoom Out
         </DMItem>
         <DMItem onSelect={preventEvent} onClick={app.resetZoom} kbd="⇧0" id="TD-Zoom-Zoom_To_100%">
-          <FormattedMessage id="zoom.to" /> 100%
+          Zoom To 100%
         </DMItem>
         <DMItem onSelect={preventEvent} onClick={app.zoomToFit} kbd="⇧1" id="TD-Zoom-To_Fit">
-          <FormattedMessage id="zoom.to.fit" />
+          Zoom To Fit
         </DMItem>
         <DMItem
           onSelect={preventEvent}
@@ -41,7 +40,7 @@ export const ZoomMenu = function ZoomMenu() {
           kbd="⇧2"
           id="TD-Zoom-To_Selection"
         >
-          <FormattedMessage id="zoom.to.selection" />
+          Zoom To Selection
         </DMItem>
       </DMContent>
     </DropdownMenu.Root>

@@ -1,5 +1,4 @@
 import * as React from 'react'
-import { FormattedMessage } from 'react-intl'
 import { useTldrawApp } from '~hooks'
 import { styled } from '~styles'
 import type { TDSnapshot } from '~types'
@@ -12,7 +11,7 @@ export function Loading() {
 
   return (
     <StyledLoadingPanelContainer hidden={!isLoading}>
-      <FormattedMessage id="loading" values={{ dots: '...' }} />
+      Loading...
     </StyledLoadingPanelContainer>
   )
 }

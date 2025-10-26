@@ -7,7 +7,6 @@ import {
   TextIcon,
 } from '@radix-ui/react-icons'
 import * as React from 'react'
-import { useIntl } from 'react-intl'
 import { Panel } from '~components/Primitives/Panel'
 import { ToolButtonWithTooltip } from '~components/Primitives/ToolButton'
 import { EraserIcon } from '~components/Primitives/icons'
@@ -23,7 +22,6 @@ const dockPositionState = (s: TDSnapshot) => s.settings.dockPosition
 
 export const PrimaryTools = React.memo(function PrimaryTools() {
   const app = useTldrawApp()
-  const intl = useIntl()
 
   const activeTool = app.useStore(activeToolSelector)
 
@@ -69,7 +67,7 @@ export const PrimaryTools = React.memo(function PrimaryTools() {
     >
       <ToolButtonWithTooltip
         kbd={'1'}
-        label={intl.formatMessage({ id: 'select' })}
+        label="Select"
         onClick={selectSelectTool}
         isActive={activeTool === 'select'}
         variant="primary"
@@ -79,7 +77,7 @@ export const PrimaryTools = React.memo(function PrimaryTools() {
       </ToolButtonWithTooltip>
       <ToolButtonWithTooltip
         kbd={'2'}
-        label={intl.formatMessage({ id: 'draw' })}
+        label="Draw"
         onClick={selectDrawTool}
         isActive={activeTool === TDShapeType.Draw}
         variant="primary"
@@ -89,7 +87,7 @@ export const PrimaryTools = React.memo(function PrimaryTools() {
       </ToolButtonWithTooltip>
       <ToolButtonWithTooltip
         kbd={'3'}
-        label={intl.formatMessage({ id: 'eraser' })}
+        label="Eraser"
         onClick={selectEraseTool}
         isActive={activeTool === 'erase'}
         variant="primary"
@@ -100,7 +98,7 @@ export const PrimaryTools = React.memo(function PrimaryTools() {
       <ShapesMenu activeTool={activeTool} isToolLocked={isToolLocked} />
       <ToolButtonWithTooltip
         kbd={'8'}
-        label={intl.formatMessage({ id: 'arrow' })}
+        label="Arrow"
         onClick={selectArrowTool}
         isLocked={isToolLocked}
         variant="primary"
@@ -111,7 +109,7 @@ export const PrimaryTools = React.memo(function PrimaryTools() {
       </ToolButtonWithTooltip>
       <ToolButtonWithTooltip
         kbd={'9'}
-        label={intl.formatMessage({ id: 'text' })}
+        label="Text"
         onClick={selectTextTool}
         isLocked={isToolLocked}
         variant="primary"
@@ -122,7 +120,7 @@ export const PrimaryTools = React.memo(function PrimaryTools() {
       </ToolButtonWithTooltip>
       <ToolButtonWithTooltip
         kbd={'0'}
-        label={intl.formatMessage({ id: 'sticky' })}
+        label="Sticky"
         onClick={selectStickyTool}
         isActive={activeTool === TDShapeType.Sticky}
         variant="primary"
@@ -131,7 +129,7 @@ export const PrimaryTools = React.memo(function PrimaryTools() {
         <Pencil2Icon />
       </ToolButtonWithTooltip>
       <ToolButtonWithTooltip
-        label={intl.formatMessage({ id: 'image' })}
+        label="Image"
         onClick={uploadMedias}
         id="TD-PrimaryTools-Image"
         variant="primary"
