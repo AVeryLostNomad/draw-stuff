@@ -6,7 +6,6 @@ import '@fontsource/source-sans-pro'
 import { CursorComponent, Renderer } from '@tldraw/core'
 import * as React from 'react'
 import { ErrorBoundary as _Errorboundary } from 'react-error-boundary'
-import { IntlProvider } from 'react-intl'
 import { ContextMenu } from '~components/ContextMenu'
 import { ErrorFallback } from '~components/ErrorFallback'
 import { FocusButton } from '~components/FocusButton'
@@ -22,7 +21,6 @@ import {
   TldrawContext,
   useKeyboardShortcuts,
   useTldrawApp,
-  useTranslation,
 } from '~hooks'
 import { useCursor } from '~hooks/useCursor'
 import { TDCallbacks, TldrawApp } from '~state'
@@ -479,8 +477,6 @@ const InnerTldraw = React.memo(function InnerTldraw({
 
   const hideCloneHandles = isInSession || !isSelecting || pageState.camera.zoom < 0.2
 
-  const translation = useTranslation(settings.language)
-
   // Put the theme on the body. This means that components with
   // multiple editors cannot have different themes.
   React.useLayoutEffect(() => {
@@ -497,115 +493,113 @@ const InnerTldraw = React.memo(function InnerTldraw({
 
   return (
     <ContainerContext.Provider value={rWrapper}>
-      <IntlProvider locale={translation.locale} messages={translation.messages}>
-        <AlertDialog container={dialogContainer} />
-        <StyledLayout ref={rWrapper} tabIndex={-0}>
-          <Loading />
-          <OneOff focusableRef={rWrapper} autofocus={autofocus} />
-          <ContextMenu>
-            <ErrorBoundary FallbackComponent={ErrorFallback}>
-              <Renderer
-                id={id}
-                containerRef={rWrapper}
-                shapeUtils={shapeUtils}
-                page={page}
-                pageState={pageState}
-                assets={assets}
-                snapLines={appState.snapLines}
-                eraseLine={appState.eraseLine}
-                grid={GRID_SIZE}
-                users={room?.users}
-                userId={room?.userId}
-                theme={theme}
-                meta={meta}
-                components={components}
-                hideCursors={hideCursors}
-                hideBounds={hideBounds}
-                hideHandles={hideHandles}
-                hideResizeHandles={isHideResizeHandlesShape}
-                hideIndicators={hideIndicators}
-                hideBindingHandles={!settings.showBindingHandles}
-                hideCloneHandles={hideCloneHandles}
-                hideRotateHandles={!settings.showRotateHandles}
-                hideGrid={!settings.showGrid}
-                showDashedBrush={showDashedBrush}
-                performanceMode={app.session?.performanceMode}
-                onPinchStart={app.onPinchStart}
-                onPinchEnd={app.onPinchEnd}
-                onPinch={app.onPinch}
-                onPan={app.onPan}
-                onZoom={app.onZoom}
-                onPointerDown={app.onPointerDown}
-                onPointerMove={app.onPointerMove}
-                onPointerUp={app.onPointerUp}
-                onPointCanvas={app.onPointCanvas}
-                onDoubleClickCanvas={app.onDoubleClickCanvas}
-                onRightPointCanvas={app.onRightPointCanvas}
-                onDragCanvas={app.onDragCanvas}
-                onReleaseCanvas={app.onReleaseCanvas}
-                onPointShape={app.onPointShape}
-                onDoubleClickShape={app.onDoubleClickShape}
-                onRightPointShape={app.onRightPointShape}
-                onDragShape={app.onDragShape}
-                onHoverShape={app.onHoverShape}
-                onUnhoverShape={app.onUnhoverShape}
-                onReleaseShape={app.onReleaseShape}
-                onPointBounds={app.onPointBounds}
-                onDoubleClickBounds={app.onDoubleClickBounds}
-                onRightPointBounds={app.onRightPointBounds}
-                onDragBounds={app.onDragBounds}
-                onHoverBounds={app.onHoverBounds}
-                onUnhoverBounds={app.onUnhoverBounds}
-                onReleaseBounds={app.onReleaseBounds}
-                onPointBoundsHandle={app.onPointBoundsHandle}
-                onDoubleClickBoundsHandle={app.onDoubleClickBoundsHandle}
-                onRightPointBoundsHandle={app.onRightPointBoundsHandle}
-                onDragBoundsHandle={app.onDragBoundsHandle}
-                onHoverBoundsHandle={app.onHoverBoundsHandle}
-                onUnhoverBoundsHandle={app.onUnhoverBoundsHandle}
-                onReleaseBoundsHandle={app.onReleaseBoundsHandle}
-                onPointHandle={app.onPointHandle}
-                onDoubleClickHandle={app.onDoubleClickHandle}
-                onRightPointHandle={app.onRightPointHandle}
-                onDragHandle={app.onDragHandle}
-                onHoverHandle={app.onHoverHandle}
-                onUnhoverHandle={app.onUnhoverHandle}
-                onReleaseHandle={app.onReleaseHandle}
-                onError={app.onError}
-                onRenderCountChange={app.onRenderCountChange}
-                onShapeChange={app.onShapeChange}
-                onShapeBlur={app.onShapeBlur}
-                onShapeClone={app.onShapeClone}
-                onBoundsChange={app.updateBounds}
-                onKeyDown={app.onKeyDown}
-                onKeyUp={app.onKeyUp}
-                onDragOver={app.onDragOver}
-                onDrop={app.onDrop}
-              />
-            </ErrorBoundary>
-          </ContextMenu>
-          {showUI && (
-            <StyledUI ref={setDialogContainer}>
-              {settings.isFocusMode ? (
-                <FocusButton onSelect={app.toggleFocusMode} />
-              ) : (
-                <>
-                  <TopPanel
-                    readOnly={readOnly}
-                    showPages={showPages}
-                    showMenu={showMenu}
-                    showMultiplayerMenu={showMultiplayerMenu}
-                    showStyles={showStyles}
-                    showZoom={showZoom}
-                  />
-                  <StyledSpacer />
-                  {showTools && !readOnly && <ToolsPanel />}
-                </>
-              )}
-            </StyledUI>
-          )}
-        </StyledLayout>
-      </IntlProvider>
+      <AlertDialog container={dialogContainer} />
+      <StyledLayout ref={rWrapper} tabIndex={-0}>
+        <Loading />
+        <OneOff focusableRef={rWrapper} autofocus={autofocus} />
+        <ContextMenu>
+          <ErrorBoundary FallbackComponent={ErrorFallback}>
+            <Renderer
+              id={id}
+              containerRef={rWrapper}
+              shapeUtils={shapeUtils}
+              page={page}
+              pageState={pageState}
+              assets={assets}
+              snapLines={appState.snapLines}
+              eraseLine={appState.eraseLine}
+              grid={GRID_SIZE}
+              users={room?.users}
+              userId={room?.userId}
+              theme={theme}
+              meta={meta}
+              components={components}
+              hideCursors={hideCursors}
+              hideBounds={hideBounds}
+              hideHandles={hideHandles}
+              hideResizeHandles={isHideResizeHandlesShape}
+              hideIndicators={hideIndicators}
+              hideBindingHandles={!settings.showBindingHandles}
+              hideCloneHandles={hideCloneHandles}
+              hideRotateHandles={!settings.showRotateHandles}
+              hideGrid={!settings.showGrid}
+              showDashedBrush={showDashedBrush}
+              performanceMode={app.session?.performanceMode}
+              onPinchStart={app.onPinchStart}
+              onPinchEnd={app.onPinchEnd}
+              onPinch={app.onPinch}
+              onPan={app.onPan}
+              onZoom={app.onZoom}
+              onPointerDown={app.onPointerDown}
+              onPointerMove={app.onPointerMove}
+              onPointerUp={app.onPointerUp}
+              onPointCanvas={app.onPointCanvas}
+              onDoubleClickCanvas={app.onDoubleClickCanvas}
+              onRightPointCanvas={app.onRightPointCanvas}
+              onDragCanvas={app.onDragCanvas}
+              onReleaseCanvas={app.onReleaseCanvas}
+              onPointShape={app.onPointShape}
+              onDoubleClickShape={app.onDoubleClickShape}
+              onRightPointShape={app.onRightPointShape}
+              onDragShape={app.onDragShape}
+              onHoverShape={app.onHoverShape}
+              onUnhoverShape={app.onUnhoverShape}
+              onReleaseShape={app.onReleaseShape}
+              onPointBounds={app.onPointBounds}
+              onDoubleClickBounds={app.onDoubleClickBounds}
+              onRightPointBounds={app.onRightPointBounds}
+              onDragBounds={app.onDragBounds}
+              onHoverBounds={app.onHoverBounds}
+              onUnhoverBounds={app.onUnhoverBounds}
+              onReleaseBounds={app.onReleaseBounds}
+              onPointBoundsHandle={app.onPointBoundsHandle}
+              onDoubleClickBoundsHandle={app.onDoubleClickBoundsHandle}
+              onRightPointBoundsHandle={app.onRightPointBoundsHandle}
+              onDragBoundsHandle={app.onDragBoundsHandle}
+              onHoverBoundsHandle={app.onHoverBoundsHandle}
+              onUnhoverBoundsHandle={app.onUnhoverBoundsHandle}
+              onReleaseBoundsHandle={app.onReleaseBoundsHandle}
+              onPointHandle={app.onPointHandle}
+              onDoubleClickHandle={app.onDoubleClickHandle}
+              onRightPointHandle={app.onRightPointHandle}
+              onDragHandle={app.onDragHandle}
+              onHoverHandle={app.onHoverHandle}
+              onUnhoverHandle={app.onUnhoverHandle}
+              onReleaseHandle={app.onReleaseHandle}
+              onError={app.onError}
+              onRenderCountChange={app.onRenderCountChange}
+              onShapeChange={app.onShapeChange}
+              onShapeBlur={app.onShapeBlur}
+              onShapeClone={app.onShapeClone}
+              onBoundsChange={app.updateBounds}
+              onKeyDown={app.onKeyDown}
+              onKeyUp={app.onKeyUp}
+              onDragOver={app.onDragOver}
+              onDrop={app.onDrop}
+            />
+          </ErrorBoundary>
+        </ContextMenu>
+        {showUI && (
+          <StyledUI ref={setDialogContainer}>
+            {settings.isFocusMode ? (
+              <FocusButton onSelect={app.toggleFocusMode} />
+            ) : (
+              <>
+                <TopPanel
+                  readOnly={readOnly}
+                  showPages={showPages}
+                  showMenu={showMenu}
+                  showMultiplayerMenu={showMultiplayerMenu}
+                  showStyles={showStyles}
+                  showZoom={showZoom}
+                />
+                <StyledSpacer />
+                {showTools && !readOnly && <ToolsPanel />}
+              </>
+            )}
+          </StyledUI>
+        )}
+      </StyledLayout>
     </ContainerContext.Provider>
   )
 })
